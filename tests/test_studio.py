@@ -111,3 +111,20 @@ def test_studio_is_not_registered_online(monkeypatch):
 def test_local_root_opens_the_studio(client):
     res = client.get("/")
     assert res.status_code == 302 and res.headers["Location"].endswith("/studio/")
+
+
+def test_every_block_has_a_thumbnail(client):
+    for f in server.COMPONENTS.glob("*/component.yaml"):
+        res = client.get(f"/studio/thumb/{f.parent.name}")
+        assert res.status_code == 200 and res.mimetype == "image/svg+xml", f.parent.name
+        assert b"<script" not in res.data
+    assert client.get("/studio/thumb/..%2Fengine").status_code == 404
+
+
+def test_production_check_reads_every_page(client, apps_dir):
+    data = client.get("/studio/api/apps/demo/check").get_json()
+    assert data["ok"] and len(data["pages"]) == 5 and data["pages"][0]["page"] == "home"
+    (apps_dir / "demo" / "pages" / "cassee.yaml").write_text("title: X\nmain: 3\n", encoding="utf-8")
+    data = client.get("/studio/api/apps/demo/check").get_json()
+    broken = next(p for p in data["pages"] if p["page"] == "cassee")
+    assert not data["ok"] and not broken["ok"] and broken["error"]

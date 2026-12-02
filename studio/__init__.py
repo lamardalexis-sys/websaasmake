@@ -18,12 +18,14 @@ API (JSON), sous /studio/api :
   PUT  apps/<a>/pages/<p>              valider puis enregistrer une page
   GET  apps/<a>/theme  · PUT           le style de l'appli (tenant.yaml, clé theme)
   POST yaml/parse · yaml/dump          édition « avancée » d'un bloc en YAML
+  GET  apps/<a>/check                  étape Production : chaque page lue et rendue
+  GET  /studio/thumb/<bloc>            vignette du catalogue (blocks/<bloc>/thumb.svg)
 """
 import os
 from pathlib import Path
 
 import yaml
-from flask import Blueprint, abort, jsonify, render_template, request
+from flask import Blueprint, abort, jsonify, render_template, request, send_file
 
 from engine import server as engine
 from engine.server import COMPONENTS, TENANTS, ZONES, ConfigError, SAFE_NAME
@@ -91,6 +93,7 @@ def catalogue():
             "fields": spec.get("fields") or {},
             "example": spec.get("example") or {},
             "has_script": (f.parent / "script.js").exists(),
+            "thumb": (f.parent / "thumb.svg").exists(),
         })
     return jsonify(blocks=blocks, zones=list(ZONES), actions=sorted(ACTIONS),
                    theme={"colors": list(COLORS), "radius": list(RADIUS),
@@ -104,9 +107,15 @@ def apps():
         tenant = read(d / "tenant.yaml")
         pages = sorted(p.stem for p in (d / "pages").glob("*.yaml"))
         pages.sort(key=lambda p: p != "home")  # l'accueil en premier
+        info = []
+        for p in pages:
+            content = read(d / "pages" / f"{p}.yaml")
+            count = sum(len(s.get("blocks") or []) for z in ZONES for s in (content.get(z) or []) if isinstance(s, dict))
+            info.append({"id": p, "title": content.get("title") or p, "base": content.get("base"), "blocks": count})
         out.append({"id": d.name, "name": tenant.get("name", d.name),
                     "brand": (tenant.get("theme") or {}).get("brand"),
-                    "pages": pages, "sources": sorted((tenant.get("sources") or {}).keys())})
+                    "pages": pages, "pages_info": info,
+                    "sources": sorted((tenant.get("sources") or {}).keys())})
     return jsonify(apps=out)
 
 
@@ -303,3 +312,34 @@ def yaml_parse():
     if not isinstance(value, dict):
         return fail("Le bloc doit être décrit par des clés (props:, data:, style:…).")
     return jsonify(value=value)
+
+
+# ── Vignettes et production ────────────────────────────────────────────
+
+@bp.get("/thumb/<name>")
+def thumb(name):
+    path = COMPONENTS / name / "thumb.svg"
+    if not SAFE_NAME.match(name) or not path.exists():
+        abort(404)
+    return send_file(path, mimetype="image/svg+xml", max_age=0)
+
+
+@bp.get("/api/apps/<app_id>/check")
+def check_app(app_id):
+    """Vérifie l'appli entière comme le visiteur la verra : chaque page est
+    validée puis chaque bloc rendu. Rien n'est écrit."""
+    d = app_dir(app_id)
+    pages = sorted(p.stem for p in (d / "pages").glob("*.yaml"))
+    pages.sort(key=lambda p: p != "home")
+    results = []
+    for page in pages:
+        try:
+            data = engine.load_page(app_id, page)
+            site = {"name": data["name"], "tenant": app_id, "page": page, "logo": None, "back": None}
+            for b in data["blocks"]:
+                engine.render_block(b, site)
+            results.append({"page": page, "title": data["title"], "ok": True, "blocks": len(data["blocks"]),
+                            "components": sorted({b["component"] for b in data["blocks"]})})
+        except Exception as err:  # noqa: BLE001 — tout problème de page doit remonter ici, pas en ligne
+            results.append({"page": page, "ok": False, "error": str(err)})
+    return jsonify(pages=results, ok=all(r["ok"] for r in results))

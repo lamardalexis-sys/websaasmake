@@ -319,17 +319,16 @@ await runAction(block, payload, (event) => {
 
 ## Assembler une appli client (objectif : 1 h)
 
-**Avec le studio** (le plus rapide) : `python app.py`, puis <http://127.0.0.1:5000/studio/>.
+**Avec le studio** (le plus rapide) : `python app.py`, puis <http://127.0.0.1:5000>. Les 4 étapes se suivent en haut de l'écran.
 
-1. « + Appli » : nom, identifiant (l'adresse `/<id>/`) et couleur principale. Le studio crée `apps/<id>/` avec une page d'accueil.
-2. Onglet **Style de l'appli** : couleurs, police, arrondis, densité (écrit dans `tenant.yaml → theme:`).
-3. « + Page » pour chaque écran. « Reprendre header et sidebar de » = `base:` : les onglets d'un dossier partagent la même barre et la même colonne.
-4. Dans la structure, « + Section » puis choisir le nombre de colonnes ; cliquer ou glisser un bloc du catalogue. Il arrive rempli avec son exemple : il ne reste qu'à changer les textes dans **Réglages**.
-5. Une liste peut venir d'une source de données (menu « Lignes saisies ici / Source : … »). Les filtres (`where`, `count`, `pick`) se règlent dans « Avancé (YAML) ».
+1. **Client** : « + Nouveau client » (nom, adresse `/<id>/`, couleur), puis son style. L'échantillon montre une carte et un bouton aux couleurs du client.
+2. **Pages** : « + Nouvelle page ». « Reprendre la barre du haut et la colonne de » = `base:`.
+3. **Composition** : « + Rangée », choisir 1 à 4 colonnes, puis cliquer ou glisser un bloc. Il arrive rempli avec son exemple : changer ses textes à droite. Une liste peut venir des données du client (menu « Lignes écrites ici / Données : … ») ; les filtres (`where`, `count`, `pick`) se règlent dans « Avancé (YAML) ».
+4. **Production** : chaque page est relue et rendue. Une page en erreur affiche le message et un bouton « Corriger ». Quand tout est vert, « Produire l'appli » la montre.
 
-Chaque modification est envoyée au serveur, validée par le moteur (mêmes règles que l'affichage), et n'est écrite **que si la page est correcte**. Sinon le message d'erreur s'affiche en haut et le bloc fautif passe en rouge ; le fichier reste tel quel. L'aperçu à droite est la vraie page.
+Le brouillon est enregistré à chaque modification, mais seulement si la page est correcte : sinon le bloc fautif passe en rouge et le fichier reste tel quel.
 
-> Le studio **réécrit** les fichiers qu'il touche : les commentaires écrits à la main dans une page (ou dans `tenant.yaml` si on change le style) sont perdus. Il ne fonctionne qu'en local : il n'est pas activé sur Vercel, refuse les requêtes qui ne viennent pas de la machine, et `LOOM_STUDIO=0` le coupe.
+> Le studio **réécrit** les fichiers qu'il touche : les commentaires écrits à la main dans une page (ou dans `tenant.yaml` si on change le style) sont perdus. Il ne fonctionne qu'en local : il n'est pas activé sur Vercel et refuse les requêtes qui ne viennent pas de la machine.
 
 **À la main** :
 
@@ -373,7 +372,7 @@ main:
 
 ## Fabriquer un bloc
 
-Un bloc est un dossier `blocks/<nom>/` :
+Un bloc est un dossier `blocks/<nom>/` (avec un `thumb.svg` pour sa vignette dans le studio, 160 × 100 ; `python -m studio.make_thumbs` régénère celles du catalogue) :
 
 | Fichier | Obligatoire | Rôle |
 |---|---|---|

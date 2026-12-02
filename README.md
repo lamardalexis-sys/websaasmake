@@ -29,6 +29,7 @@ engine/               ← le moteur : lit le YAML, valide, rend la page
 blocks/               ← le catalogue : un dossier par bloc (21 aujourd'hui)
   kpi_card/
     component.yaml      contrat (props required / optional) + nom, catégorie, exemple pour le studio
+    thumb.svg           schéma du bloc dans le catalogue du studio
     template.html       HTML du bloc
     style.css           apparence
     script.js           comportement (si besoin)
@@ -51,11 +52,16 @@ L'URL désigne les fichiers : `/demo/factures` lit `apps/demo/pages/factures.yam
 
 ![Studio](docs/studio.png)
 
-<http://127.0.0.1:5000/studio/> : on choisit une appli et une page, on ajoute des sections et on y pose des blocs du catalogue (clic ou glisser), on règle leurs textes, leurs données et leur style. Le studio écrit les mêmes fichiers YAML qu'à la main ; l'aperçu à droite est la vraie page rendue par le moteur.
+En local, <http://127.0.0.1:5000> ouvre le studio. On fabrique une appli client en 4 étapes, dans l'ordre :
 
-Chaque modification est validée par le moteur **avant** d'être écrite : une page incorrecte n'est jamais enregistrée, le bloc fautif passe en rouge avec le message. « + Appli » crée un client complet (dossier, style, page d'accueil) en quelques secondes.
+1. **Client** : choisir ou créer le client, régler son style (couleurs, police, arrondis) avec un échantillon.
+2. **Pages** : les écrans de l'appli ; une page peut reprendre la barre du haut et la colonne de gauche d'une autre.
+3. **Composition** : le plan de chaque page (barre du haut, colonne de gauche, contenu en rangées de 1 à 4 colonnes). On y pose des blocs du catalogue, chacun illustré par un schéma, puis on règle leurs textes, leurs données et leur style.
+4. **Production** : loom relit et rend chaque page comme un visiteur la verra. Si tout est bon, « Produire l'appli » la montre, page par page. C'est le seul moment où l'on voit l'appli.
 
-Le studio n'existe qu'en local : il n'est pas activé sur Vercel, il refuse les requêtes qui ne viennent pas de la machine, et `LOOM_STUDIO=0` le coupe. Il réécrit les fichiers qu'il touche, donc les commentaires écrits à la main y sont perdus.
+Pendant la composition, chaque modification est validée par le moteur avant d'être écrite (« Brouillon enregistré ») : une page incorrecte n'est jamais enregistrée, le bloc fautif passe en rouge.
+
+Le studio n'existe qu'en local : il n'est pas activé sur Vercel et refuse les requêtes qui ne viennent pas de la machine. Il réécrit les fichiers qu'il touche, donc les commentaires écrits à la main y sont perdus.
 
 ## Le modèle
 

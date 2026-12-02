@@ -4,59 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>loom · studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}">
 </head>
 <body>
-  <header class="bar">
-    <div class="brand">loom <span>studio</span></div>
-    <label class="pick">Appli
-      <select id="app-select"></select>
-    </label>
-    <button class="ghost" id="new-app" title="Créer une appli client">+ Appli</button>
-    <label class="pick">Page
-      <select id="page-select"></select>
-    </label>
-    <button class="ghost" id="new-page" title="Ajouter une page à l'appli">+ Page</button>
-    <div class="status" id="status" role="status"></div>
-    <div class="views" role="group" aria-label="Taille de l'aperçu">
-      <button class="ghost on" data-view="desktop" title="Ordinateur">▭</button>
-      <button class="ghost" data-view="mobile" title="Mobile">▯</button>
-    </div>
-    <a class="ghost" id="open-page" target="_blank" rel="noopener">Ouvrir ↗</a>
+  <header class="top">
+    <a class="mark" href="/studio/" aria-label="loom studio, accueil">loom<span>studio</span></a>
+
+    <!-- Le fil : les 4 étapes, dans l'ordre où l'on fabrique une appli -->
+    <ol class="thread" id="thread" aria-label="Étapes">
+      <li><button data-step="1"><b>1</b><span>Client</span></button></li>
+      <li><button data-step="2"><b>2</b><span>Pages</span></button></li>
+      <li><button data-step="3"><b>3</b><span>Composition</span></button></li>
+      <li><button data-step="4"><b>4</b><span>Production</span></button></li>
+    </ol>
+
+    <div class="who" id="who"></div>
   </header>
 
-  <div class="warn" id="warn" hidden>
-    Le studio réécrit les fichiers YAML de la page à chaque modification : les commentaires écrits à la main y sont perdus.
-    <button class="ghost" id="warn-close">Compris</button>
-  </div>
+  <main id="view" class="view"></main>
 
-  <main class="layout">
-    <!-- Colonne 1 : catalogue des blocs / réglages du bloc / style de l'appli -->
-    <aside class="panel left">
-      <nav class="tabs" role="tablist">
-        <button role="tab" data-tab="palette" class="on">Blocs</button>
-        <button role="tab" data-tab="inspector">Réglages</button>
-        <button role="tab" data-tab="theme">Style de l'appli</button>
-      </nav>
-      <section class="tab-body" id="tab-palette">
-        <input type="search" id="palette-search" placeholder="Chercher un bloc…" autocomplete="off">
-        <p class="hint">Cliquez pour ajouter dans la section sélectionnée, ou glissez sur une section.</p>
-        <div id="palette"></div>
-      </section>
-      <section class="tab-body" id="tab-inspector" hidden></section>
-      <section class="tab-body" id="tab-theme" hidden></section>
-    </aside>
-
-    <!-- Colonne 2 : structure de la page (zones → sections → blocs) -->
-    <section class="panel structure" id="structure" aria-label="Structure de la page"></section>
-
-    <!-- Colonne 3 : aperçu réel, servi par le moteur -->
-    <section class="panel preview">
-      <div class="frame-wrap" id="frame-wrap">
-        <iframe id="frame" title="Aperçu de la page"></iframe>
-      </div>
-    </section>
-  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <dialog id="dialog">
     <form method="dialog" id="dialog-form">
@@ -64,8 +33,8 @@
       <div id="dialog-fields"></div>
       <p class="error" id="dialog-error" hidden></p>
       <div class="dialog-actions">
-        <button value="cancel" class="ghost" formnovalidate>Annuler</button>
-        <button value="ok" class="primary" id="dialog-ok">Créer</button>
+        <button value="cancel" class="btn quiet" formnovalidate>Annuler</button>
+        <button value="ok" class="btn" id="dialog-ok">Créer</button>
       </div>
     </form>
   </dialog>
