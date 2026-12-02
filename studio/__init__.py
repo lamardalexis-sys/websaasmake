@@ -38,8 +38,11 @@ bp = Blueprint("studio", __name__, url_prefix="/studio",
                static_folder=str(HERE / "static"), static_url_path="/static")
 
 
-def register_studio(app) -> None:
-    if os.environ.get("VERCEL") or os.environ.get("LOOM_STUDIO") == "0":
+def register_studio(app, force: bool = False) -> None:
+    """`force` : lancé à la main (python app.py), donc forcément en local."""
+    if "studio" in app.blueprints:
+        return
+    if not force and (os.environ.get("VERCEL") or os.environ.get("LOOM_STUDIO") == "0"):
         return  # en ligne : pas de studio
     app.json.sort_keys = False  # garder l'ordre des contrats (component.yaml) dans l'API
     app.register_blueprint(bp)
