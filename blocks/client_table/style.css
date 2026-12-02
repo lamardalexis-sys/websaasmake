@@ -1,0 +1,120 @@
+.c-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: calc(var(--pad) + 4px);
+}
+
+.c-table__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.c-table__title { margin: 0; font-size: 1.25rem; }
+.c-table__subtitle { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+
+.c-table__search {
+  font: inherit;
+  font-size: .9rem;
+  width: min(380px, 100%);
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.c-table__search:focus { outline: 2px solid var(--brand); outline-offset: -1px; }
+
+.c-table__scroll { overflow-x: auto; }
+.c-table__grid { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.c-table__grid th {
+  text-align: left;
+  font-weight: 500;
+  font-size: .8rem;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.c-table__grid td:nth-child(2) { white-space: nowrap; }
+.c-table__grid td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.c-table__grid td:first-child { min-width: 250px; }
+.c-table__grid tr.is-highlight td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.c-table__grid small { display: block; color: var(--muted); font-size: .8rem; }
+
+.c-table__client { display: flex; align-items: center; gap: 12px; }
+.c-table__initials {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.c-table__bar { width: 120px; height: 4px; border-radius: 2px; background: var(--border); margin-bottom: 6px; }
+.c-table__bar span { display: block; height: 100%; border-radius: 2px; background: var(--brand); }
+
+.c-table__pieces { display: inline-flex; gap: 3px; vertical-align: middle; }
+.c-table__pieces i { width: 11px; height: 11px; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--surface)); background: var(--danger-soft); }
+.c-table__pieces i.is-ok { border-color: color-mix(in srgb, var(--success) 45%, var(--surface)); background: var(--success-soft); }
+.c-table__pieces + small { display: inline; margin-left: 6px; }
+
+.c-table__badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.c-table__badge::before { content: "● "; font-size: .6rem; vertical-align: 1px; }
+.c-table__badge--waiting   { background: var(--background); color: var(--muted); }
+.c-table__badge--ready     { background: var(--accent-soft); color: var(--accent); }
+.c-table__badge--review    { background: var(--success-soft); color: var(--success); }
+.c-table__badge--validated { background: var(--brand); color: var(--on-brand); }
+
+.c-table__grid tr[hidden] { display: none !important; } /* lignes masquées par la recherche */
+
+.c-table__open { text-align: right; white-space: nowrap; }
+.c-table__open a { color: var(--brand); font-weight: 600; font-size: .85rem; text-decoration: none; }
+.c-table__open a:hover { text-decoration: underline; }
+
+.c-table__empty { color: var(--muted); text-align: center; padding: 24px 0 8px; margin: 0; }
+
+/* Mobile : chaque ligne devient une carte */
+@media (max-width: 720px) {
+  .c-table { padding: 16px; }
+  .c-table__scroll { overflow: visible; }
+  .c-table__grid thead { display: none; }
+  .c-table__grid, .c-table__grid tbody, .c-table__grid tr { display: block; }
+  .c-table__grid tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .c-table__grid td { display: block; padding: 0; border: 0; white-space: normal !important; }
+  .c-table__grid td:first-child { grid-column: 1 / -1; min-width: 0; }
+  .c-table__grid td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: .72rem;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .c-table__grid tr.is-highlight td:first-child { box-shadow: none; }
+  .c-table__bar { width: 100%; }
+  .c-table__badge { white-space: normal; }
+  .c-table__open { text-align: left; }
+  .c-table__open:empty { display: none; }
+}

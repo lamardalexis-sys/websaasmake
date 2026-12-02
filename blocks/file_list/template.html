@@ -1,0 +1,19 @@
+{%- set labels = {"ready": "Prêt", "pending": "En cours", "missing": "Manquant"} -%}
+<section class="c-files" data-component="file_list" data-block-id="{{ block.id }}">
+  {% if props.title %}<h3 class="c-files__title">{{ props.title }}</h3>{% endif %}
+  <ul>
+    {% for f in props["items"] %}
+    {%- set kind = f.kind if f.kind in ["fec", "txt", "pdf", "xls", "doc"] else "doc" -%}
+    {%- set state = f.state if f.state in labels else "ready" -%}
+    <li class="c-files__item">
+      <span class="c-files__kind">{{ kind | upper }}</span>
+      <div>
+        <strong>{{ f.name }}</strong>
+        {% if f.detail %}<small>{{ f.detail }}</small>{% endif %}
+      </div>
+      <span class="c-files__state c-files__state--{{ state }}">{{ labels[state] }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if props.note %}<p class="c-files__note">{{ props.note }}</p>{% endif %}
+</section>

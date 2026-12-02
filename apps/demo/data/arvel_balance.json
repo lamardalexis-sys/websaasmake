@@ -1,0 +1,202 @@
+[
+  {
+    "group": "Classe 1 · Capitaux",
+    "code": "101300",
+    "label": "Capital souscrit appelé versé",
+    "value": "50 000,00 C",
+    "compare": "50 000,00 C"
+  },
+  {
+    "group": "Classe 1 · Capitaux",
+    "code": "106800",
+    "label": "Autres réserves",
+    "value": "397 665,64 C",
+    "compare": "340 000,00 C"
+  },
+  {
+    "group": "Classe 1 · Capitaux",
+    "code": "120000",
+    "label": "Résultat de l'exercice (bénéfice)"
+  },
+  {
+    "group": "Classe 1 · Capitaux",
+    "code": "164000",
+    "label": "Emprunts auprès des établissements de crédit",
+    "value": "153 928,53 C",
+    "compare": "39 999,96 C"
+  },
+  {
+    "group": "Classe 2 · Immobilisations",
+    "code": "215400",
+    "label": "Matériel industriel",
+    "value": "500 000,00 D",
+    "compare": "320 000,00 D"
+  },
+  {
+    "group": "Classe 2 · Immobilisations",
+    "code": "218200",
+    "label": "Matériel de transport",
+    "value": "80 000,00 D",
+    "compare": "80 000,00 D"
+  },
+  {
+    "group": "Classe 2 · Immobilisations",
+    "code": "281540",
+    "label": "Amortissements matériel industriel",
+    "value": "274 357,14 C",
+    "compare": "222 000,00 C"
+  },
+  {
+    "group": "Classe 2 · Immobilisations",
+    "code": "281820",
+    "label": "Amortissements matériel de transport",
+    "value": "60 000,00 C",
+    "compare": "50 000,00 C"
+  },
+  {
+    "group": "Classe 3 · Stocks",
+    "code": "310000",
+    "label": "Stocks de matières premières",
+    "value": "58 000,00 D",
+    "compare": "50 000,00 D"
+  },
+  {
+    "group": "Classe 3 · Stocks",
+    "code": "370000",
+    "label": "Stocks de marchandises",
+    "value": "16 000,00 D",
+    "compare": "14 000,00 D"
+  },
+  {
+    "group": "Classe 4 · Tiers",
+    "code": "401000",
+    "label": "Fournisseurs",
+    "value": "126 603,25 C",
+    "compare": "86 007,03 C"
+  },
+  {
+    "group": "Classe 5 · Financier",
+    "code": "512000",
+    "label": "Banque",
+    "value": "28 450,32 D",
+    "compare": "160 012,40 D"
+  },
+  {
+    "group": "Classe 5 · Financier",
+    "code": "519000",
+    "label": "Concours bancaires courants",
+    "value": "77 450,32 C"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "601000",
+    "label": "Achats de matières premières",
+    "value": "639 999,99 D",
+    "compare": "520 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "603100",
+    "label": "Variation des stocks de matières premières",
+    "value": "8 000,00 C",
+    "compare": "5 000,00 C"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "603700",
+    "label": "Variation des stocks de marchandises",
+    "value": "2 000,00 C",
+    "compare": "1 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "606100",
+    "label": "Fournitures non stockables (eau, énergie)",
+    "value": "52 500,00 D",
+    "compare": "37 999,99 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "606300",
+    "label": "Fournitures d'entretien et petit équipement",
+    "value": "12 000,00 D",
+    "compare": "14 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "607000",
+    "label": "Achats de marchandises",
+    "value": "63 999,98 D",
+    "compare": "69 999,99 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "611000",
+    "label": "Sous-traitance générale",
+    "value": "210 000,04 D",
+    "compare": "92 000,04 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "613200",
+    "label": "Locations immobilières",
+    "value": "72 000,00 D",
+    "compare": "72 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "615500",
+    "label": "Entretien et réparations sur biens mobiliers",
+    "value": "21 000,00 D",
+    "compare": "18 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "616000",
+    "label": "Primes d'assurances",
+    "value": "15 500,00 D",
+    "compare": "14 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "622600",
+    "label": "Honoraires",
+    "value": "17 000,00 D",
+    "compare": "16 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "623000",
+    "label": "Publicité, publications",
+    "value": "11 000,00 D",
+    "compare": "9 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "625100",
+    "label": "Voyages et déplacements",
+    "value": "14 000,00 D",
+    "compare": "12 000,00 D"
+  },
+  {
+    "group": "Classe 6 · Charges",
+    "code": "626000",
+    "label": "Frais postaux et de télécommunications",
+    "value": "5 799,96 D",
+    "compare": "5 499,96 D"
+  },
+  {
+    "group": "Classe 7 · Produits",
+    "code": "701000",
+    "label": "Ventes de produits finis",
+    "value": "2 210 000,00 C",
+    "compare": "1 852 000,00 C"
+  },
+  {
+    "group": "Classe 7 · Produits",
+    "code": "707000",
+    "label": "Ventes de marchandises",
+    "value": "114 000,00 C",
+    "compare": "116 000,00 C"
+  }
+]

@@ -1,0 +1,47 @@
+# ── Pour le studio ──
+label: Courbes
+category: Chiffres
+description: 'Courbes : série principale et comparaison, avec la ligne zéro si besoin.'
+
+# Courbes : série principale et comparaison, avec la ligne zéro si besoin.
+props:
+  title: required
+  subtitle: optional
+  unit: optional            # ajouté après chaque valeur, ex. "k€"
+  value_label: required     # nom de la série principale, ex. "2025"
+  compare_label: optional   # nom de la série de comparaison, ex. "2024"
+  source: optional          # ligne en bas : d'où viennent les chiffres
+  rows: required list
+
+# Une ligne = un point : même forme pour bar_chart, hbar_chart et line_chart.
+fields:
+  label: required           # ex. "Jan", "Salaires"
+  value: required number    # série principale
+  compare: optional number  # série de comparaison
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Résultat cumulé mois après mois
+  unit: k€
+  value_label: Fin 2025
+  compare_label: Fin 2024
+  source: 'Source : produits moins charges (classes 6 et 7) des FEC, cumulés depuis janvier'
+  rows:
+  - label: Jan
+    value: -38
+    compare: -25
+  - label: Fév
+    value: -56
+    compare: -27
+  - label: Mar
+    value: -64
+    compare: -12
+  - label: Avr
+    value: 2
+    compare: 13
+  - label: Mai
+    value: -10
+    compare: 47
+  - label: Juin
+    value: 67
+    compare: 65

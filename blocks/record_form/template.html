@@ -1,0 +1,32 @@
+<details class="c-form" data-component="record_form" data-block-id="{{ block.id }}">
+  <summary class="c-form__toggle">{{ props.title }}</summary>
+
+  <form class="c-form__body" novalidate>
+    <div class="c-form__grid">
+      {% for f in props.fields %}
+      <label class="c-form__field">
+        <span>{{ f.label }}</span>
+        {% if f.type == "select" %}
+        <select name="{{ f.field }}">
+          {% for choice in (f.choices or "").split(",") if choice.strip() %}
+          {%- set parts = choice.split("=", 1) -%}
+          <option value="{{ parts[0].strip() }}">{{ (parts[1] if parts | length > 1 else parts[0]).strip() }}</option>
+          {% endfor %}
+        </select>
+        {% else %}
+        <input name="{{ f.field }}"
+               type="{{ 'number' if f.type == 'number' else 'text' }}"
+               {% if f.type == 'number' %}inputmode="numeric" step="1"{% endif %}
+               maxlength="200"
+               placeholder="{{ f.placeholder or '' }}">
+        {% endif %}
+      </label>
+      {% endfor %}
+    </div>
+
+    <div class="c-form__footer">
+      <button type="submit" class="c-form__submit">{{ props.button_label or "Ajouter" }}</button>
+      <p class="c-form__result" aria-live="polite"></p>
+    </div>
+  </form>
+</details>

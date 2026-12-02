@@ -1,0 +1,50 @@
+.c-chart {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.c-chart__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.c-chart__head h3 { margin: 0; font-size: 1rem; }
+.c-chart__head p { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
+.c-chart__legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+.c-chart__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.c-chart__legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.c-chart__legend i.is-value { background: var(--chart-value); }
+.c-chart__legend i.is-compare { background: var(--chart-compare); }
+.c-chart__source { margin: auto 0 0; padding-top: 10px; border-top: 1px dashed var(--border); font-size: .78rem; color: var(--muted); }
+.c-chart { --chart-value: var(--series-1); --chart-compare: var(--series-2); }
+
+.c-line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; flex: 1; min-height: 240px; padding-bottom: 22px; }
+.c-line__axis { position: relative; font-size: .7rem; color: var(--muted); min-width: 44px; text-align: right; }
+.c-line__axis span { position: absolute; right: 0; transform: translateY(-50%); }
+.c-line__axis span:first-child { top: 0; transform: none; }
+.c-line__axis span:last-child { bottom: 0; top: auto; transform: none; }
+.c-line__plot { position: relative; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.c-line__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.c-line__path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.c-line__path.is-value { stroke: var(--chart-value); }
+.c-line__path.is-compare { stroke: var(--chart-compare); }
+.c-line__zero { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.c-line__dot {
+  position: absolute;
+  width: 8px; height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-sizing: content-box;
+  outline: none;
+}
+.c-line__dot.is-value { background: var(--chart-value); }
+.c-line__dot.is-compare { background: var(--chart-compare); }
+.c-line__dot:hover, .c-line__dot:focus { transform: scale(1.6); }
+.c-line__x { position: absolute; bottom: -22px; transform: translateX(-50%); font-size: .7rem; color: var(--muted); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .c-line { min-height: 200px; }
+  .c-line__x:nth-of-type(even) { visibility: hidden; }  /* un mois sur deux, faute de place */
+}

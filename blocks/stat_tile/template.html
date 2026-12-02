@@ -1,0 +1,5 @@
+{%- set tone = props.tone if props.tone in ["neutral", "ready", "review", "validated"] else "neutral" -%}
+<div class="c-stat c-stat--{{ tone }}" data-component="stat_tile" data-block-id="{{ block.id }}">
+  <strong>{{ props.value }}</strong>
+  <span>{{ props.label }}</span>
+</div>

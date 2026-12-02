@@ -1,0 +1,70 @@
+# ── Pour le studio ──
+label: Schéma d'agent
+category: Actions
+description: 'Schéma de l''agent : pièces → liens animés → l''agent → la note.'
+
+# Schéma de l'agent : pièces → liens animés → l'agent → la note.
+#
+# Le bouton lance une action longue (ex. prepare_note). Les événements envoyés
+# par le serveur animent le schéma, sans changer de page :
+#   - la pièce lue s'entoure de sa couleur, son lien devient un courant en
+#     pointillés, puis un trait plein (« Lu ✓ ») ;
+#   - le bandeau de l'agent est balayé d'un reflet, son logo tourne, la tâche
+#     en cours pulse puis se coche ;
+#   - l'aperçu de la note scintille pendant la rédaction, puis reçoit le
+#     tampon ✓ et le bouton « Relire la note ».
+# Au repos, la case de l'agent « respire ». Toutes les animations en boucle
+# sont coupées si l'utilisateur a demandé moins de mouvement.
+props:
+  title: required
+  subtitle: optional
+  inputs: required list        # les pièces, dans l'ordre : couleurs de série 1, 2, 3, 4
+  agent_title: required        # ex. "Agent Note de synthèse"
+  agent_subtitle: optional     # ex. "Il prépare, vous relisez et validez"
+  tasks: required list         # les tâches affichées dans la case de l'agent
+  button_label: required       # ex. "Préparer la note de synthèse"
+  action: required             # action longue de actions.py, ex. prepare_note
+  output_title: required       # ex. "Note de synthèse 2025"
+  output_status: optional      # badge avant lancement (défaut : "À préparer")
+  deliverables: optional list  # ce qu'on reçoit, ex. "Note au format Word"
+  review_label: optional       # bouton de fin (défaut : "Relire la note")
+  review_page: optional page   # page ouverte par ce bouton, ex. arvel-note
+
+# Champs des lignes des listes (inputs, tasks, deliverables).
+fields:
+  label: required              # texte affiché
+  detail: optional             # pièce : petite ligne dessous, ex. "1 893 lignes d'écritures"
+  kind: optional               # pièce : texte de la pastille, ex. FEC, TXT, PDF
+  state: optional              # pièce : present (défaut) · missing
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Préparation de la note de synthèse 2025
+  inputs:
+  - label: FEC 2025
+    detail: 1 893 lignes d'écritures
+    kind: FEC
+  - label: FEC 2024
+    detail: 1 750 lignes, pour comparer
+    kind: FEC
+  - label: Notes de révision du collaborateur
+    detail: 5 faits marquants
+    kind: TXT
+  - label: Comptes annuels 2025
+    detail: Pour recouper le résultat
+    kind: PDF
+  agent_title: Agent Note de synthèse
+  agent_subtitle: Il prépare, vous relisez et validez
+  tasks:
+  - label: Calcule les écarts 2025 / 2024
+  - label: Cherche leur cause dans les écritures
+  - label: Rédige la note
+  - label: Recoupe chaque chiffre avec la comptabilité
+  button_label: Préparer la note de synthèse
+  action: prepare_note
+  output_title: Note de synthèse 2025
+  deliverables:
+  - label: Note au format Word
+  - label: Tableau des écarts (Excel)
+  - label: Questions pour le rendez-vous client
+  review_page: home

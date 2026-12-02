@@ -1,0 +1,35 @@
+# ── Pour le studio ──
+label: Liste de pièces
+category: Listes
+description: Liste de fichiers ou de pièces, avec type et statut.
+
+# Liste de fichiers ou de pièces, avec type et statut.
+props:
+  title: optional
+  items: required list
+  note: optional        # petite ligne sous la liste
+
+fields:
+  name: required        # ex. "999999999FEC20251231.txt"
+  detail: optional      # ex. "Exercice 2025, 1 893 lignes, 284 ko"
+  kind: optional        # fec · txt · pdf · xls · doc (pastille)
+  state: optional       # ready (défaut) · pending · missing
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Pièces utilisées par l'agent
+  note: Les FEC sont au format de l'article A47 A-1 du livre des procédures fiscales (18 champs). L'agent
+    les contrôle avant tout calcul.
+  items:
+  - name: 999999999FEC20251231.txt
+    detail: Exercice 2025, 1 893 lignes, 284 ko
+    kind: fec
+  - name: 999999999FEC20241231.txt
+    detail: Exercice 2024, 1 750 lignes, 262 ko
+    kind: fec
+  - name: Notes de révision du collaborateur
+    detail: 5 faits marquants
+    kind: txt
+  - name: Comptes annuels 2025
+    detail: Pour recouper le résultat
+    kind: pdf

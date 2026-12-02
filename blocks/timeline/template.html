@@ -1,0 +1,12 @@
+<section class="c-timeline" data-component="timeline" data-block-id="{{ block.id }}">
+  {% if props.title %}<h3 class="c-timeline__title">{{ props.title }}</h3>{% endif %}
+  <ol>
+    {% for item in props["items"] %}
+    {%- set state = item.state if item.state in ["done", "current", "todo"] else "done" -%}
+    <li class="c-timeline__item c-timeline__item--{{ state }}">
+      <strong>{{ item.label }}</strong>
+      {% if item.date %}<small>{{ item.date }}</small>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

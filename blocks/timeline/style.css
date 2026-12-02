@@ -1,0 +1,19 @@
+.c-timeline { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad); height: 100%; }
+.c-timeline__title { margin: 0 0 14px; font-size: 1rem; }
+.c-timeline ol { list-style: none; margin: 0; padding: 0; }
+.c-timeline__item { position: relative; padding: 0 0 18px 24px; }
+.c-timeline__item:last-child { padding-bottom: 0; }
+.c-timeline__item::before {   /* le point */
+  content: ""; position: absolute; left: 0; top: 4px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--brand); border: 2px solid var(--brand); box-sizing: border-box;
+}
+.c-timeline__item::after {    /* le trait vers le point suivant */
+  content: ""; position: absolute; left: 5px; top: 17px; bottom: 0; width: 1px; background: var(--border);
+}
+.c-timeline__item:last-child::after { display: none; }
+.c-timeline__item strong { display: block; font-size: .9rem; font-weight: 600; line-height: 1.3; }
+.c-timeline__item small { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+.c-timeline__item--current::before { background: var(--surface); box-shadow: 0 0 0 4px var(--brand-soft); }
+.c-timeline__item--todo::before { background: var(--surface); border-color: var(--border); }
+.c-timeline__item--todo strong { font-weight: 500; color: var(--muted); }

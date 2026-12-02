@@ -1,0 +1,28 @@
+# ── Pour le studio ──
+label: Onglets
+category: Structure
+description: 'Onglets entre pages : l''onglet de la page en cours est souligné.'
+
+# Onglets entre pages : l'onglet de la page en cours est souligné.
+props:
+  items: required list
+
+fields:
+  label: required      # texte de l'onglet
+  page: required page  # page ouverte par l'onglet
+  dot: optional        # pastille : accent · brand · success (ex. note à préparer)
+  follow: optional     # id d'un bloc : pendant son action le point clignote, à la fin l'onglet scintille
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  items:
+  - label: Vue d'ensemble
+    page: home
+  - label: Balance
+    page: home
+  - label: Pièces
+    page: home
+  - label: Note de synthèse
+    page: home
+    dot: accent
+    follow: note-synthese

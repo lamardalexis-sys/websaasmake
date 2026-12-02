@@ -1,0 +1,236 @@
+# ═══════════════════════════════════════════════════════════════════
+#  PAGE : Dossier Menuiserie Arvel · Vue d'ensemble   (/demo/dossier-arvel)
+#
+#  Page de base du dossier : son header et sa sidebar sont repris par
+#  les 3 autres onglets (arvel-balance, arvel-pieces, arvel-note) grâce
+#  à `base: dossier-arvel`.
+#
+#   ┌──────────────────────── header ────────────────────────┐
+#   ├── sidebar ──┬─────────────────── main ─────────────────┤
+#   │ agent       │  titre · onglets                          │
+#   │ fiche       │  agent : pièces → agent → note            │
+#   │             │  [kpi] [kpi] [kpi] [kpi]                  │
+#   │             │  [ CA par mois ]   [ charges par nature ] │
+#   │             │  [ résultat    ]   [ trésorerie         ] │
+#   └─────────────┴───────────────────────────────────────────┘
+# ═══════════════════════════════════════════════════════════════════
+
+title: Menuiserie Arvel SAS
+
+
+# ─────────────────────────────────────────────────────────────────
+#  ZONE · HEADER
+# ─────────────────────────────────────────────────────────────────
+header:
+
+  - section: barre
+    blocks:
+      - id: topbar
+        component: topbar
+        props: { subtitle: Production comptable, year: "2025", user: JP }
+
+
+# ─────────────────────────────────────────────────────────────────
+#  ZONE · SIDEBAR
+# ─────────────────────────────────────────────────────────────────
+sidebar:
+
+  - section: retour
+    blocks:
+      - id: retour-clients
+        component: back_link
+        props:
+          label: Retour à la liste des clients
+          page: home
+          lock_during: note-synthese     # bloqué pendant que l'agent travaille
+          lock_message: "L'agent travaille sur ce dossier : attendez la fin pour revenir à la liste."
+
+  - section: etat
+    blocks:
+      - id: agent
+        component: status_card
+        props:
+          label: Agent Note de synthèse
+          title: Prêt
+          text: Dossier Menuiserie Arvel SAS prêt
+          state: ready
+          follow: note-synthese   # suit l'agent en direct quand on clique
+
+      - id: fiche
+        component: info_list
+        style:               # style propre à ce bloc (mêmes jetons que le thème)
+          density: compact
+          radius: large
+        props:
+          title: Dossier ouvert
+          items:
+            - { label: Chef de mission, value: Julie Perrot }
+            - { label: Clôture, value: 31/12/2025 }
+            - { label: Avancement, value: "Comptes arrêtés, liasse télétransmise" }
+            - { label: Pièces pour la note, value: 4/4 }
+
+
+# ─────────────────────────────────────────────────────────────────
+#  ZONE · MAIN
+# ─────────────────────────────────────────────────────────────────
+main:
+
+  # ── Section 1 · Titre ─────────────────────────────────────────
+  - section: titre
+    blocks:
+      - id: titre
+        component: page_title
+        props:
+          title: Menuiserie Arvel SAS
+          subtitle: SAS · Clôture 31/12/2025 · Menuiserie, fabrication et pose · 20 salariés
+          back_label: Portefeuille clients
+          back_page: home
+
+  # ── Section 2 · Onglets (les 4 pages du dossier) ──────────────
+  - section: onglets
+    blocks:
+      - id: onglets
+        component: tab_nav
+        props:
+          items:
+            - { label: Vue d'ensemble, page: dossier-arvel }
+            - { label: Balance, page: arvel-balance }
+            - { label: Pièces, page: arvel-pieces }
+            - { label: Note de synthèse, page: arvel-note, dot: accent, follow: note-synthese }
+
+  # ── Section 3 · Agent ─────────────────────────────────────────
+  # Le bouton lance l'action prepare_note SANS changer de page : les pièces
+  # passent en « Lu ✓ », les étapes se cochent, la note passe « Prête à relire ».
+  - section: agent
+    blocks:
+      - id: note-synthese
+        component: agent_flow
+        props:
+          title: Préparation de la note de synthèse 2025
+          # Les pièces, dans l'ordre : leurs couleurs sont les séries 1 à 4 du thème
+          # (FEC N bleu, FEC N-1 vert d'eau, notes violet, comptes orange).
+          inputs:
+            - { label: FEC 2025, detail: 1 893 lignes d'écritures, kind: FEC }
+            - { label: FEC 2024, detail: "1 750 lignes, pour comparer", kind: FEC }
+            - { label: Notes de révision du collaborateur, detail: 5 faits marquants, kind: TXT }
+            - { label: Comptes annuels 2025, detail: Pour recouper le résultat, kind: PDF }
+          agent_title: Agent Note de synthèse
+          agent_subtitle: Il prépare, vous relisez et validez
+          tasks:
+            - { label: Calcule les écarts 2025 / 2024 }
+            - { label: Cherche leur cause dans les écritures }
+            - { label: Rédige la note }
+            - { label: Recoupe chaque chiffre avec la comptabilité }
+          button_label: Préparer la note de synthèse
+          action: prepare_note          # 9 étapes, ≈ 20 s (actions.py)
+          output_title: Note de synthèse 2025
+          deliverables:
+            - { label: Note au format Word }
+            - { label: Tableau des écarts (Excel) }
+            - { label: Questions pour le rendez-vous client }
+          review_page: arvel-note       # bouton « Relire la note » à la fin
+
+  # ── Section 4 · Chiffres clés (4 colonnes) ────────────────────
+  - section: chiffres
+    columns: 4
+    blocks:
+      - id: kpi-ca
+        component: kpi_card
+        props:
+          label: Chiffre d'affaires 2025
+          value: 2 324 k€
+          change: +356 k€ · +18,1 % par rapport à 2024
+          tone: good
+          icon: chart
+          source: Comptes 70 (ventes de l'exercice)
+          link_label: Voir ces comptes dans la balance
+          link_page: arvel-balance
+          link_filter: "70"
+      - id: kpi-resultat
+        component: kpi_card
+        props:
+          label: Résultat net 2025
+          value: 40 k€
+          change: −18 k€ · −31,3 % par rapport à 2024
+          tone: bad
+          icon: scale
+          source: Produits moins charges (classes 6 et 7), égal aux comptes annuels
+          link_label: Voir ces comptes dans la balance
+          link_page: arvel-balance
+          link_filter: "6, 7"
+      - id: kpi-tresorerie
+        component: kpi_card
+        props:
+          label: Trésorerie nette 2025
+          value: −49 k€
+          change: −209 k€ · −130,7 % par rapport à 2024
+          tone: bad
+          icon: wallet
+          source: Banques et caisse (512, 53) moins concours bancaires (519)
+          link_label: Voir ces comptes dans la balance
+          link_page: arvel-balance
+          link_filter: "5"
+      - id: kpi-capitaux
+        component: kpi_card
+        props:
+          label: Capitaux propres 2025
+          value: 487 k€
+          change: +40 k€ · +8,9 % par rapport à 2024
+          tone: good
+          icon: bank
+          source: Capital, réserves, report à nouveau (10 à 14) et résultat
+          link_label: Voir ces comptes dans la balance
+          link_page: arvel-balance
+          link_filter: "10, 11, 12, 13, 14"
+
+  # ── Section 5 · Activité : CA et charges (2 colonnes) ─────────
+  #    Les chiffres viennent des sources arvel_* (tenant.yaml → data/).
+  - section: activite
+    columns: 2
+    blocks:
+      - id: ca-mois
+        component: bar_chart
+        props:
+          title: Chiffre d'affaires par mois
+          unit: k€
+          value_label: "2025"
+          compare_label: "2024"
+          source: "Source : comptes 70 des FEC 2025 et 2024, par mois d'écriture"
+        data:
+          rows: { from: arvel_ca_mois }
+      - id: charges
+        component: hbar_chart
+        props:
+          title: Charges par nature
+          unit: k€
+          value_label: "2025"
+          compare_label: "2024"
+          higher_is_better: "no"      # une hausse de charges s'affiche en rouge
+          source: "Source : comptes de charges (classe 6) des FEC, regroupés par nature"
+        data:
+          rows: { from: arvel_charges }
+
+  # ── Section 6 · Résultat et trésorerie (2 colonnes) ───────────
+  - section: evolution
+    columns: 2
+    blocks:
+      - id: resultat
+        component: line_chart
+        props:
+          title: Résultat cumulé mois après mois
+          unit: k€
+          value_label: Fin 2025
+          compare_label: Fin 2024
+          source: "Source : produits moins charges (classes 6 et 7) des FEC, cumulés depuis janvier"
+        data:
+          rows: { from: arvel_resultat }
+      - id: tresorerie
+        component: line_chart
+        props:
+          title: Trésorerie en fin de mois
+          unit: k€
+          value_label: Fin 2025
+          compare_label: Fin 2024
+          source: "Source : soldes des comptes 512, 53 et 519 des FEC, à-nouveaux compris"
+        data:
+          rows: { from: arvel_tresorerie }

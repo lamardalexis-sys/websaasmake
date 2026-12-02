@@ -1,0 +1,11 @@
+{%- set href = site.back.url if (props.contextual == "yes" and site.back) else ("/" ~ site.tenant ~ "/" ~ props.page if props.page else None) -%}
+{%- if href -%}
+<div class="c-back c-back--{{ 'link' if props.variant == 'link' else 'button' }}" data-component="back_link" data-block-id="{{ block.id }}"
+     {% if props.lock_during %}data-lock="{{ props.lock_during }}" data-lock-message="{{ props.lock_message or 'Une action est en cours : attendez la fin' }}"{% endif %}>
+  <a class="c-back__link" href="{{ href }}">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    {{ props.label }}
+  </a>
+  <p class="c-back__lock" aria-live="polite" hidden></p>
+</div>
+{%- endif -%}

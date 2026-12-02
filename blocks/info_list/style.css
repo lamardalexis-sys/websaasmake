@@ -1,0 +1,11 @@
+.c-info {
+  padding: var(--pad);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.c-info__title { margin: 0 0 12px; font-size: .78rem; font-weight: 500; color: var(--muted); }
+.c-info dl { margin: 0; }
+.c-info dt { font-size: .75rem; color: var(--muted); }
+.c-info dd { margin: 2px 0 14px; font-size: .9rem; }
+.c-info dd:last-child { margin-bottom: 0; }

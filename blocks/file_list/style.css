@@ -1,0 +1,17 @@
+.c-files { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad); }
+.c-files__title { margin: 0 0 6px; font-size: 1rem; }
+.c-files ul { list-style: none; margin: 0; padding: 0; }
+.c-files__item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.c-files__item > div { flex: 1; min-width: 0; }
+.c-files__item strong { display: block; font-weight: 500; font-size: .9rem; overflow-wrap: anywhere; }
+.c-files__item small { display: block; font-size: .78rem; color: var(--muted); }
+.c-files__kind {
+  flex: none; font-size: .62rem; font-weight: 700; letter-spacing: .03em;
+  padding: 5px 7px; border-radius: 4px;
+  border: 1px solid var(--border); color: var(--muted); background: var(--background);
+}
+.c-files__state { font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.c-files__state--ready { color: var(--success); }
+.c-files__state--pending { color: var(--accent); }
+.c-files__state--missing { color: var(--danger); }
+.c-files__note { margin: 12px 0 0; font-size: .8rem; color: var(--muted); }

@@ -1,0 +1,109 @@
+{%- set inputs = props.inputs -%}
+{%- set n = inputs | length -%}
+{%- set missing = inputs | selectattr("state", "equalto", "missing") | list -%}
+{%- set ready = n - (missing | length) -%}
+{%- set etat = "attente" if missing else "pret" -%}
+<section class="c-agent" data-component="agent_flow" data-block-id="{{ block.id }}">
+  <header class="c-agent__head">
+    <div>
+      <h2>{{ props.title }}</h2>
+      <p>{{ props.subtitle or (ready ~ " pièce" ~ ("s" if ready > 1 else "") ~ " sur " ~ n ~ " dans le dossier" ~ (" : tout est prêt pour l'agent." if not missing else " : l'agent attend les pièces manquantes.")) }}</p>
+    </div>
+    <span class="c-agent__legend"><span><i class="is-ok"></i>Présent</span><span><i class="is-missing"></i>Manquant</span></span>
+  </header>
+
+  {#- data-etat pilote toutes les animations : attente · pret · cours · fini · erreur -#}
+  <div class="c-flux" data-etat="{{ etat }}">
+    <span class="c-flux__col c1">Les {{ n }} pièces du dossier</span>
+    <span class="c-flux__col c3">L'agent</span>
+    <span class="c-flux__col c5">Ce que vous recevez</span>
+
+    {# 1. Les pièces — chacune a sa couleur de série (1 à 4, dans l'ordre) #}
+    <ul class="c-flux__inputs">
+      {% for input in inputs %}
+      {%- set gone = input.state == "missing" -%}
+      <li class="c-flux__input {{ 'is-missing' if gone else 'is-present' }}" data-k="{{ loop.index0 }}"
+          style="--c: var(--series-{{ (loop.index0 % 4) + 1 }})">
+        <div class="c-flux__card">
+          <span class="c-flux__type">{{ (input.kind or "DOC") | upper | truncate(4, true, "") }}</span>
+          <span class="c-flux__txt"><b>{{ input.label }}</b>{% if input.detail %}<span>{{ input.detail }}</span>{% endif %}</span>
+          <span class="c-flux__state">{{ "Manquant" if gone else "Présent" }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+
+    {# 2. Les liens : une courbe par pièce vers l'entrée de l'agent.
+          Deux dessins : horizontal (large) et vertical (étroit). #}
+    <svg class="c-flux__links is-h" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {% for input in inputs %}
+      {%- set y = ((loop.index0 + 0.5) * 100 / n) | round(2) -%}
+      <path class="c-flux__link {{ 'is-missing' if input.state == 'missing' }}" data-k="{{ loop.index0 }}"
+            style="--c: var(--series-{{ (loop.index0 % 4) + 1 }})"
+            d="M0 {{ y }} C 55 {{ y }}, 45 50, 100 50" vector-effect="non-scaling-stroke"/>
+      {% endfor %}
+    </svg>
+    <svg class="c-flux__links is-v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {% for input in inputs %}
+      {%- set x = ((loop.index0 + 0.5) * 100 / n) | round(2) -%}
+      <path class="c-flux__link {{ 'is-missing' if input.state == 'missing' }}" data-k="{{ loop.index0 }}"
+            style="--c: var(--series-{{ (loop.index0 % 4) + 1 }})"
+            d="M{{ x }} 0 C {{ x }} 60, 50 40, 50 100" vector-effect="non-scaling-stroke"/>
+      {% endfor %}
+    </svg>
+
+    {# 3. L'agent #}
+    <div class="c-flux__agent">
+      <div class="c-flux__agent-head">
+        <span class="c-flux__logo" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M10 2.5l1.9 4.6 4.6 1.9-4.6 1.9L10 15.5l-1.9-4.6L3.5 9l4.6-1.9z" fill="currentColor"/></svg>
+        </span>
+        <span class="c-flux__agent-name"><b>{{ props.agent_title }}</b>{% if props.agent_subtitle %}<small>{{ props.agent_subtitle }}</small>{% endif %}</span>
+      </div>
+      <div class="c-flux__agent-body">
+        <div class="c-flux__phase" aria-live="polite">{{ "En attente des pièces manquantes" if missing else "Prêt à démarrer" }}</div>
+        <div class="c-flux__bar"><i></i></div>
+        <ul class="c-flux__tasks">
+          {% for t in props.tasks %}<li data-t="{{ loop.index0 }}">{{ t.label }}</li>{% endfor %}
+        </ul>
+        {% if not missing %}
+        <button type="button" class="c-flux__button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>
+          {{ props.button_label }}
+        </button>
+        {% endif %}
+        <p class="c-flux__message" aria-live="polite"></p>
+      </div>
+    </div>
+
+    {# 4. Le lien de sortie, agent → note #}
+    <svg class="c-flux__links is-out is-h" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="c-flux__out" d="M0 50 L100 50" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <svg class="c-flux__links is-out is-v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="c-flux__out" d="M50 0 L50 100" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    {# 5. Ce que l'on reçoit : aperçu de la page, tampon, livrables #}
+    <div class="c-flux__note">
+      <div class="c-flux__note-head"><span class="c-flux__doc-icon" aria-hidden="true"></span><b>{{ props.output_title }}</b></div>
+      <div class="c-flux__note-body">
+        <div class="c-flux__thumb" aria-hidden="true">
+          <i class="t"></i>
+          <div class="ess"><i></i><i></i><i class="short"></i></div>
+          <i></i><i></i><i class="short"></i>
+          <span class="c-flux__stamp">
+            <svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <span class="c-flux__status">{{ "Pas encore préparée" if missing else (props.output_status or "À préparer") }}</span>
+        {% if props.deliverables %}
+        <ul class="c-flux__outputs">{% for d in props.deliverables %}<li>{{ d.label }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if props.review_page %}
+        <a class="c-flux__review" href="/{{ site.tenant }}/{{ props.review_page }}">{{ props.review_label or "Relire la note" }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+<div class="c-title" data-component="page_title" data-block-id="{{ block.id }}">
+  {% if props.back_label and props.back_page %}
+  <a class="c-title__back" href="/{{ site.tenant }}/{{ props.back_page }}">{{ props.back_label }}</a>
+  <span class="c-title__sep">›</span> <span class="c-title__here">{{ props.title }}</span>
+  {% endif %}
+  <h1>{{ props.title }}</h1>
+  {% if props.subtitle %}<p>{{ props.subtitle }}</p>{% endif %}
+</div>

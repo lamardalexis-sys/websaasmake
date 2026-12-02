@@ -1,0 +1,9 @@
+<div class="c-info" data-component="info_list" data-block-id="{{ block.id }}">
+  {% if props.title %}<h3 class="c-info__title">{{ props.title }}</h3>{% endif %}
+  <dl>
+    {% for item in props["items"] %}
+    <dt>{{ item.label }}</dt>
+    <dd>{{ item.value }}</dd>
+    {% endfor %}
+  </dl>
+</div>

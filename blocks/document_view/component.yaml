@@ -1,0 +1,68 @@
+# ── Pour le studio ──
+label: Document
+category: Documents
+description: 'Document rendu comme une feuille : en-tête, encadré « L''essentiel »,'
+
+# Document rendu comme une feuille : en-tête, encadré « L'essentiel »,
+# puis des sections (paragraphes ou puces), chacune avec un badge facultatif.
+props:
+  org: optional            # petite ligne en haut, ex. "Cabinet Démo"
+  title: required          # ex. "Note de synthèse — comptes de l'exercice 2025"
+  subtitle: optional
+  greeting: optional       # ex. "Madame, Monsieur,"
+  summary_title: optional  # titre de l'encadré, ex. "L'essentiel en 5 lignes"
+  summary: optional list   # les lignes de l'encadré (champ : text)
+  sections: optional list  # le corps du document
+  closing: optional        # phrase de fin
+
+# Champs d'une ligne de summary ou de sections.
+fields:
+  text: required
+  heading: optional        # titre de section, affiché avant le texte
+  kind: optional           # paragraph (défaut) · bullet
+  badge: optional          # confirmed · to_confirm
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  org: Cabinet Démo (fictif)
+  title: Note de synthèse — comptes de l'exercice 2025
+  subtitle: Menuiserie Arvel SAS (fictive) · exercice clos le 31/12/2025 comparé à 2024
+  greeting: Madame, Monsieur,
+  summary_title: L'essentiel en 5 lignes
+  summary:
+  - text: Votre chiffre d'affaires progresse de 18,1 % et atteint 2 324 k€, porté par le chantier Hôtel
+      des Cimes.
+  - text: 'Le résultat net baisse pourtant de 31,3 %, à 40 k€ contre 58 k€ : les charges ont augmenté
+      plus vite que les ventes.'
+  - text: Vous avez investi 180 k€ dans une machine CNC, financée en grande partie par un emprunt de 150
+      k€.
+  - text: La trésorerie passe de 160 k€ à −49 k€ au 31 décembre, surtout parce que la facture de fin de
+      chantier n'était pas encore encaissée.
+  - text: 'Fait marquant de l''année : deux embauches et un chantier hors norme, qui changent la taille
+      de l''entreprise.'
+  sections:
+  - heading: Activité
+    text: Le chiffre d'affaires passe de 1 968 k€ à 2 324 k€, soit 356 k€ de plus (+18,1 %). La hausse
+      vient du chantier Hôtel des Cimes, facturé en cinq situations de travaux d'avril à décembre.
+    badge: confirmed
+  - heading: Points d'attention
+    text: 'Électricité — La facture d''énergie augmente de 38,2 %, sans explication dans le dossier. La
+      hausse apparaît dès janvier, avant l''arrivée de la machine : un changement de tarif est probable,
+      mais pas vérifié.'
+    badge: to_confirm
+  - text: 'Marge du chantier de l''hôtel — Un chiffre d''affaires en hausse de 18,1 % pour un résultat
+      net en baisse de 31,3 % : il serait utile de connaître la marge réelle de ce chantier, sous-traitance
+      déduite.'
+    badge: to_confirm
+  - heading: Pistes pour 2026
+    text: Souhaitez-vous suivre la marge chantier par chantier, pour savoir quels types de travaux rapportent
+      le plus ?
+    kind: bullet
+  - text: Pour les prochains gros chantiers, un acompte plus important à la commande réduirait-il le besoin
+      de trésorerie ?
+    kind: bullet
+  - text: Vos tarifs tiennent-ils compte de la hausse des matières, de l'énergie et de la masse salariale
+      ?
+    kind: bullet
+  closing: Nous restons à votre disposition pour en parler lors de notre rendez-vous de présentation des
+    comptes.

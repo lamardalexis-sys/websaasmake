@@ -1,0 +1,12 @@
+{%- set state = props.state if props.state in ["waiting", "ready", "running", "done", "error"] else "waiting" -%}
+<div class="c-status c-status--{{ state }}" data-component="status_card" data-block-id="{{ block.id }}"{% if props.follow %} data-follow="{{ props.follow }}"{% endif %}>
+  <span class="c-status__ring" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><circle class="track" cx="20" cy="20" r="16"/><circle class="arc" cx="20" cy="20" r="16"/></svg>
+    <span class="c-status__center"></span>
+  </span>
+  <div>
+    {% if props.label %}<small>{{ props.label }}</small>{% endif %}
+    <strong class="c-status__title">{{ props.title }}</strong>
+    <p class="c-status__text">{{ props.text or "" }}</p>
+  </div>
+</div>

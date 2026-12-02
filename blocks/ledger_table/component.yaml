@@ -1,0 +1,57 @@
+# ── Pour le studio ──
+label: Tableau groupé
+category: Listes
+description: Tableau groupé par catégorie (ex. balance par classe), avec filtre.
+
+# Tableau groupé par catégorie (ex. balance par classe), avec filtre.
+props:
+  title: optional
+  filter_placeholder: optional   # si présent, affiche un champ de filtre
+  code_label: optional           # en-tête 1re colonne (défaut "Code")
+  label_label: optional          # en-tête 2e colonne (défaut "Libellé")
+  value_label: required          # ex. "Solde 2025"
+  compare_label: optional        # ex. "Solde 2024"
+  rows: required list
+
+fields:
+  group: optional      # intertitre : une nouvelle valeur ouvre un groupe, ex. "Classe 1 · Capitaux"
+  code: optional       # ex. "101300" (affiché en chiffres à chasse fixe)
+  label: required      # ex. "Capital souscrit appelé versé"
+  value: optional      # texte, pour garder la mise en forme, ex. "50 000,00 C"
+  compare: optional
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  filter_placeholder: 'Filtrer : numéro ou libellé de compte (ex. 6, 7)'
+  code_label: Compte
+  value_label: Solde 2025
+  compare_label: Solde 2024
+  rows:
+  - group: Classe 1 · Capitaux
+    code: '101300'
+    label: Capital souscrit appelé versé
+    value: 50 000,00 C
+    compare: 50 000,00 C
+  - group: Classe 1 · Capitaux
+    code: '106800'
+    label: Autres réserves
+    value: 397 665,64 C
+    compare: 340 000,00 C
+  - group: Classe 1 · Capitaux
+    code: '120000'
+    label: Résultat de l'exercice (bénéfice)
+  - group: Classe 1 · Capitaux
+    code: '164000'
+    label: Emprunts auprès des établissements de crédit
+    value: 153 928,53 C
+    compare: 39 999,96 C
+  - group: Classe 2 · Immobilisations
+    code: '215400'
+    label: Matériel industriel
+    value: 500 000,00 D
+    compare: 320 000,00 D
+  - group: Classe 2 · Immobilisations
+    code: '218200'
+    label: Matériel de transport
+    value: 80 000,00 D
+    compare: 80 000,00 D

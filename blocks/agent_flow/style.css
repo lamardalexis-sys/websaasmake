@@ -1,0 +1,299 @@
+/* ═══ Schéma de l'agent ═══════════════════════════════════════════════
+   États du schéma  .c-flux[data-etat] : attente · pret · cours · fini · erreur
+   États d'une pièce et de son lien      : is-active · is-done · is-error
+   États d'une tâche                     : is-running · is-done
+   États de la note                      : is-active · is-done
+   Mouvements : courant dans les liens (0,6 s), respiration de l'agent (2,4 s),
+   reflet sur le bandeau (1,6 s), pulsation de la tâche (1 s), scintillement
+   de l'aperçu (1,2 s). Tous coupés avec prefers-reduced-motion.            */
+
+.c-agent {
+  container-type: inline-size;   /* le schéma s'adapte à la largeur du bloc, pas de l'écran */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: calc(var(--pad) + 2px) calc(var(--pad) + 4px);
+}
+
+.c-agent__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.c-agent__head h2 { margin: 0; font-size: 1.12rem; }
+.c-agent__head p { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
+.c-agent__legend { display: flex; gap: 14px; font-size: .8rem; color: var(--muted); }
+.c-agent__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.c-agent__legend i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid; }
+.c-agent__legend i.is-ok { background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 45%, var(--surface)); }
+.c-agent__legend i.is-missing { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 40%, var(--surface)); }
+
+/* ── Grille : pièces │ liens │ agent │ lien │ note ── */
+.c-flux {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(48px, 92px) minmax(0, 1fr) minmax(32px, 56px) minmax(0, .92fr);
+  grid-template-rows: auto 1fr;
+  row-gap: 8px;
+}
+.c-flux__col { font-size: .8rem; color: var(--muted); }
+.c-flux__col.c1 { grid-column: 1; } .c-flux__col.c3 { grid-column: 3; } .c-flux__col.c5 { grid-column: 5; }
+
+/* ── Pièces ── */
+.c-flux__inputs { grid-column: 1; grid-row: 2; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; }
+.c-flux__input { padding: 4px 0; display: flex; align-items: center; }
+.c-flux__card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px 9px 9px;
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  transition: box-shadow .25s, background .25s;
+}
+.c-flux__input.is-present .c-flux__card { background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 40%, var(--surface)); }
+.c-flux__input.is-missing .c-flux__card { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 35%, var(--surface)); border-style: dashed; }
+.c-flux__type {
+  height: 28px; border-radius: 5px;
+  display: grid; place-items: center;
+  font-size: .64rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--on-brand); background: var(--c);
+}
+.c-flux__input.is-missing .c-flux__type { background: var(--surface); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--surface)); }
+.c-flux__txt { display: grid; line-height: 1.25; min-width: 0; }
+.c-flux__txt b { font-size: .88rem; line-height: 1.2; }
+.c-flux__txt span { font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-flux__state { font-size: .74rem; font-weight: 600; white-space: nowrap; color: var(--success); }
+.c-flux__input.is-missing .c-flux__state { color: var(--danger); }
+/* en lecture : halo de la couleur de la pièce */
+.c-flux__input.is-active .c-flux__card { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); background: var(--surface); }
+.c-flux__input.is-error .c-flux__card { background: var(--danger-soft); border-color: var(--danger); }
+.c-flux__input.is-error .c-flux__state { color: var(--danger); }
+
+/* ── Liens (SVG) ── */
+.c-flux__links { grid-column: 2; grid-row: 2; width: 100%; height: 100%; overflow: visible; }
+.c-flux__links.is-out { grid-column: 4; }
+.c-flux__links.is-v { display: none; }
+.c-flux__link, .c-flux__out { fill: none; stroke-width: 2.5; stroke-linecap: round; transition: stroke-opacity .3s, stroke .3s; }
+.c-flux__link { stroke: var(--c); stroke-opacity: .45; }                       /* repos */
+.c-flux__link.is-missing { stroke: var(--danger); stroke-opacity: .35; stroke-dasharray: 3 6; }
+.c-flux__link.is-done { stroke-opacity: 1; }                                     /* lu : trait plein */
+.c-flux__link.is-active,                                                         /* en lecture : courant */
+.c-flux__out.is-active { stroke-opacity: 1; stroke-dasharray: 7 7; animation: c-flux-current .6s linear infinite; }
+.c-flux__link.is-error { stroke: var(--danger); stroke-opacity: 1; }
+.c-flux__out { stroke: var(--border); }
+.c-flux__out.is-active, .c-flux__out.is-done { stroke: var(--brand); }
+@keyframes c-flux-current { to { stroke-dashoffset: -14; } }
+
+/* ── Case de l'agent ── */
+.c-flux__agent, .c-flux__note { grid-row: 2; align-self: center; position: relative; border-radius: var(--radius); background: var(--surface); display: grid; }
+.c-flux__agent {
+  grid-column: 3;
+  border: 1.5px solid var(--brand);
+  box-shadow: 0 18px 36px -24px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.c-flux__note { grid-column: 5; border: 1px solid var(--border); box-shadow: 0 14px 30px -26px color-mix(in srgb, var(--text) 50%, transparent); }
+/* point d'entrée, où arrivent les liens */
+.c-flux__agent::before, .c-flux__note::before {
+  content: ""; position: absolute; z-index: 1;
+  left: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px;
+  border-radius: 50%; background: var(--surface); border: 2px solid var(--brand);
+}
+.c-flux__note::before { border-color: var(--border); }
+
+.c-flux__agent-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
+  color: var(--on-brand);
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--brand) 82%, black),
+    var(--brand) 60%,
+    color-mix(in srgb, var(--brand) 80%, var(--success)));
+  position: relative; overflow: hidden;
+}
+/* le reflet qui balaie le bandeau pendant le travail */
+.c-flux__agent-head::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--on-brand) 18%, transparent) 50%, transparent 70%);
+  transform: translateX(-100%);
+}
+.c-flux__agent-name { display: grid; line-height: 1.2; }
+.c-flux__agent-name b { font-size: .98rem; }
+.c-flux__agent-name small { font-size: .74rem; opacity: .8; }
+.c-flux__logo {
+  flex: none; width: 30px; height: 30px; border-radius: var(--radius-sm);
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--on-brand) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--on-brand) 30%, transparent);
+}
+.c-flux__logo svg { width: 17px; height: 17px; }
+
+.c-flux__agent-body { padding: 12px 14px 14px; display: grid; gap: 9px; }
+.c-flux__phase { font-size: .86rem; font-weight: 600; min-height: 1.25em; }
+.c-flux__bar { height: 6px; border-radius: 99px; background: var(--background); overflow: hidden; }
+.c-flux__bar i {
+  display: block; height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--brand), color-mix(in srgb, var(--brand) 55%, var(--success)));
+  transition: width .4s ease;
+}
+
+.c-flux__tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: .8rem; color: var(--muted); }
+.c-flux__tasks li { padding-left: 22px; position: relative; transition: color .2s; }
+.c-flux__tasks li::before {
+  content: ""; position: absolute; left: 0; top: .1em;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--surface);
+  box-sizing: border-box;
+}
+.c-flux__tasks li.is-running { color: var(--text); font-weight: 600; }
+.c-flux__tasks li.is-running::before { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); animation: c-flux-pulse 1s infinite; }
+.c-flux__tasks li.is-done { color: var(--text); }
+.c-flux__tasks li.is-done::before {
+  border-color: var(--brand);
+  background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+
+.c-flux__button {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 2px; padding: 10px 12px;
+  font: inherit; font-size: .9rem; font-weight: 600;
+  color: var(--on-brand); background: var(--brand);
+  border: 1px solid var(--brand); border-radius: var(--radius-sm);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand) 80%, transparent);
+  cursor: pointer;
+}
+.c-flux__button:hover { background: color-mix(in srgb, var(--brand) 85%, black); }
+.c-flux__button:disabled { opacity: .55; cursor: wait; }
+.c-flux__button svg { width: 14px; height: 14px; }
+.c-flux__message { margin: 0; font-size: .82rem; color: var(--muted); }
+.c-flux__message:empty { display: none; }
+.c-flux__message.is-error { color: var(--danger); }
+
+/* états de l'agent */
+.c-flux[data-etat="pret"] .c-flux__agent { animation: c-flux-breathe 2.4s ease-in-out infinite; }
+.c-flux[data-etat="cours"] .c-flux__agent { box-shadow: 0 0 0 4px var(--brand-soft), 0 18px 36px -24px color-mix(in srgb, var(--brand) 60%, transparent); }
+.c-flux[data-etat="cours"] .c-flux__agent-head::after { animation: c-flux-sweep 1.6s ease-in-out infinite; }
+.c-flux[data-etat="cours"] .c-flux__logo svg { animation: c-flux-spin 3s linear infinite; }
+.c-flux[data-etat="fini"] .c-flux__phase { color: var(--brand); }
+.c-flux[data-etat="erreur"] .c-flux__agent { border-color: var(--danger); }
+.c-flux[data-etat="erreur"] .c-flux__agent-head { background: var(--danger); }
+.c-flux[data-etat="erreur"] .c-flux__phase { color: var(--danger); }
+.c-flux[data-etat="attente"] .c-flux__agent { border-color: var(--border); box-shadow: none; }
+.c-flux[data-etat="attente"] .c-flux__agent-head { background: linear-gradient(120deg, var(--muted), color-mix(in srgb, var(--muted) 70%, var(--surface))); }
+.c-flux[data-etat="attente"] .c-flux__agent::before { border-color: var(--border); }
+.c-flux[data-etat="fini"] .c-flux__button { display: none; }
+
+/* ── Case de la note ── */
+.c-flux__note-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--background);
+  transition: background .3s;
+}
+.c-flux__note-head b { font-size: .95rem; line-height: 1.2; }
+.c-flux__doc-icon {
+  flex: none; width: 20px; height: 25px;
+  border: 1.5px solid var(--muted); border-radius: 3px;
+  background: var(--surface) repeating-linear-gradient(180deg, transparent 0 4px, var(--border) 4px 5.5px) 3px 6px / 11px 13px no-repeat;
+}
+.c-flux__note-body { padding: 12px 14px 14px; display: grid; gap: 9px; }
+.c-flux__thumb {
+  position: relative; height: 92px;
+  padding: 9px 11px;
+  display: grid; gap: 4px; align-content: start;
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--background), 3px 3px 0 1px var(--border);
+}
+.c-flux__thumb i { display: block; height: 4px; border-radius: 2px; background: var(--background); transition: background .4s; }
+.c-flux__thumb .t { width: 62%; height: 6px; margin-bottom: 2px; background: var(--border); }
+.c-flux__thumb .ess { display: grid; gap: 3px; padding: 4px 5px; border-radius: 2px; background: var(--background); transition: background .4s; }
+.c-flux__thumb .ess i { background: var(--border); }
+.c-flux__thumb .short { width: 55%; }
+.c-flux__stamp {
+  position: absolute; right: 8px; bottom: 8px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--on-brand); background: var(--brand);
+  box-shadow: 0 0 0 3px var(--surface);
+  transform: scale(0); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.c-flux__stamp svg { width: 16px; height: 16px; }
+.c-flux__status {
+  justify-self: start;
+  font-size: .76rem; font-weight: 600;
+  padding: 1px 8px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.c-flux__outputs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .8rem; color: var(--muted); }
+.c-flux__outputs li { display: flex; gap: 7px; align-items: baseline; }
+.c-flux__outputs li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; border: 1.5px solid var(--border); transform: translateY(1px); transition: background .3s, border-color .3s; }
+.c-flux__review {
+  display: none;
+  justify-content: center;
+  padding: 10px 12px;
+  font-size: .9rem; font-weight: 600; text-decoration: none;
+  color: var(--on-brand); background: var(--brand);
+  border-radius: var(--radius-sm);
+}
+.c-flux__review:hover { background: color-mix(in srgb, var(--brand) 85%, black); }
+
+/* note en rédaction : l'aperçu scintille */
+.c-flux__note.is-active { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+.c-flux__note.is-active .c-flux__thumb i {
+  background: linear-gradient(90deg, var(--background) 0%, var(--brand-soft) 50%, var(--background) 100%);
+  background-size: 200% 100%;
+  animation: c-flux-shimmer 1.2s linear infinite;
+}
+.c-flux__note.is-active .c-flux__status { background: var(--brand-soft); color: var(--brand); }
+/* note prête : lignes foncées, encadré vert, tampon, bouton */
+.c-flux__note.is-done { border-color: var(--brand); }
+.c-flux__note.is-done::before { border-color: var(--brand); }
+.c-flux__note.is-done .c-flux__note-head { background: var(--brand-soft); border-bottom-color: var(--brand-line); }
+.c-flux__note.is-done .c-flux__thumb i { background: color-mix(in srgb, var(--muted) 30%, var(--surface)); }
+.c-flux__note.is-done .c-flux__thumb .t { background: var(--muted); }
+.c-flux__note.is-done .c-flux__thumb .ess { background: var(--brand-soft); }
+.c-flux__note.is-done .c-flux__thumb .ess i { background: var(--brand-line); }
+.c-flux__note.is-done .c-flux__stamp { transform: scale(1); }
+.c-flux__note.is-done .c-flux__status { background: var(--brand); color: var(--on-brand); }
+.c-flux__note.is-done .c-flux__outputs li { color: var(--text); }
+.c-flux__note.is-done .c-flux__outputs li::before { background: var(--brand); border-color: var(--brand); }
+.c-flux__note.is-done .c-flux__review { display: flex; }
+
+@keyframes c-flux-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 transparent, 0 18px 36px -24px color-mix(in srgb, var(--brand) 60%, transparent); }
+  50% { box-shadow: 0 0 0 6px var(--brand-soft), 0 18px 36px -24px color-mix(in srgb, var(--brand) 60%, transparent); }
+}
+@keyframes c-flux-sweep { to { transform: translateX(100%); } }
+@keyframes c-flux-spin { to { transform: rotate(360deg); } }
+@keyframes c-flux-pulse { 50% { box-shadow: 0 0 0 5px var(--brand-soft); } }
+@keyframes c-flux-shimmer { to { background-position: -200% 0; } }
+
+/* ── Étroit : le schéma passe à la verticale (pièces en haut → agent → note) ── */
+@container (max-width: 820px) {
+  .c-flux { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0; }
+  .c-flux__col.c1 { margin-bottom: 8px; }
+  .c-flux__col.c3, .c-flux__col.c5, .c-flux__links.is-h { display: none; }
+  .c-flux__inputs, .c-flux__links.is-v, .c-flux__agent, .c-flux__note { grid-column: 1; grid-row: auto; }
+  .c-flux__inputs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: auto; column-gap: 8px; }
+  .c-flux__input { padding: 0; align-items: stretch; }
+  .c-flux__card { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; row-gap: 6px; padding: 9px 10px 10px; }
+  .c-flux__type { padding: 0 7px; height: 22px; }
+  .c-flux__state { justify-self: end; }
+  .c-flux__txt { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+  .c-flux__txt b, .c-flux__txt span { white-space: normal; }
+  .c-flux__links.is-v { display: block; height: 56px; }
+  .c-flux__links.is-out.is-v { height: 30px; }
+  .c-flux__agent::before, .c-flux__note::before { left: 50%; top: -6px; margin: 0 0 0 -5px; }
+}
+/* Très étroit : pièces en 2 × 2, sans courbes */
+@container (max-width: 560px) {
+  .c-flux__inputs { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .c-flux__links.is-v:not(.is-out) { display: none; }
+  .c-flux__agent { margin-top: 16px; }
+}
+
+/* Moins de mouvement demandé : plus aucune animation en boucle */
+@media (prefers-reduced-motion: reduce) {
+  .c-agent *, .c-agent *::before, .c-agent *::after { animation: none !important; transition: none !important; }
+}

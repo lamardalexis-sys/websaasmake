@@ -1,0 +1,69 @@
+{%- set statuses = {
+  "waiting":   ("Après l'arrêté des comptes", "waiting"),
+  "ready":     ("Note de synthèse à préparer", "ready"),
+  "review":    ("Note prête à relire", "review"),
+  "validated": ("Note validée", "validated"),
+} -%}
+<section class="c-table" data-component="client_table" data-block-id="{{ block.id }}">
+  <header class="c-table__head">
+    {% if props.title or props.subtitle %}
+    <div>
+      {% if props.title %}<h2 class="c-table__title">{{ props.title }}</h2>{% endif %}
+      {% if props.subtitle %}<p class="c-table__subtitle">{{ props.subtitle }}</p>{% endif %}
+    </div>
+    {% endif %}
+    <input class="c-table__search" type="search" placeholder="Rechercher un client, une activité, un chef de mission" aria-label="Rechercher">
+  </header>
+
+  <div class="c-table__scroll">
+  <table class="c-table__grid">
+    <thead>
+      <tr>
+        <th>Dossier</th>
+        <th>Chef de mission</th>
+        <th>Avancement de la mission</th>
+        <th>Pièces pour la note</th>
+        <th>Note de synthèse</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in props.rows %}
+      {#- Valeurs bornées : un YAML faux ne casse pas l'affichage. -#}
+      {%- set progress = [[row.progress or 0, 0] | max, 100] | min -%}
+      {%- set pieces = [[(row.pieces or 0) | int, 0] | max, 4] | min -%}
+      {%- set status = statuses.get(row.status, statuses.waiting) -%}
+      <tr class="{{ 'is-highlight' if row.status == 'ready' }}">
+        <td data-label="Dossier">
+          <div class="c-table__client">
+            <span class="c-table__initials">{{ row.name.split()[:2] | map('first') | join | upper }}</span>
+            <div>
+              <strong>{{ row.name }}</strong>
+              {% if row.activity %}<small>{{ row.activity }}</small>{% endif %}
+            </div>
+          </div>
+        </td>
+        <td data-label="Chef de mission">{{ row.manager or "—" }}</td>
+        <td data-label="Avancement">
+          <div class="c-table__bar"><span style="width: {{ progress }}%"></span></div>
+          <small>{{ row.stage or "" }}</small>
+        </td>
+        <td data-label="Pièces">
+          <span class="c-table__pieces" aria-label="{{ pieces }} pièces sur 4">
+            {% for i in range(4) %}<i class="{{ 'is-ok' if i < pieces }}"></i>{% endfor %}
+          </span>
+          <small>{{ pieces }}/4</small>
+        </td>
+        <td data-label="Note">
+          <span class="c-table__badge c-table__badge--{{ status[1] }}">{{ status[0] }}</span>
+        </td>
+        <td class="c-table__open">
+          {% if row.page %}<a href="/{{ site.tenant }}/{{ row.page }}">Ouvrir ›</a>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="c-table__empty" hidden>Aucun dossier ne correspond à la recherche.</p>
+</section>

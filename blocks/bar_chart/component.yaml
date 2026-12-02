@@ -1,0 +1,47 @@
+# ── Pour le studio ──
+label: Graphique en barres
+category: Chiffres
+description: Barres verticales par période, série principale et comparaison.
+
+# Barres verticales par période, série principale et comparaison.
+props:
+  title: required
+  subtitle: optional
+  unit: optional            # ajouté après chaque valeur, ex. "k€"
+  value_label: required     # nom de la série principale, ex. "2025"
+  compare_label: optional   # nom de la série de comparaison, ex. "2024"
+  source: optional          # ligne en bas : d'où viennent les chiffres
+  rows: required list
+
+# Une ligne = un point : même forme pour bar_chart, hbar_chart et line_chart.
+fields:
+  label: required           # ex. "Jan", "Salaires"
+  value: required number    # série principale
+  compare: optional number  # série de comparaison
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Chiffre d'affaires par mois
+  unit: k€
+  value_label: '2025'
+  compare_label: '2024'
+  source: 'Source : comptes 70 des FEC 2025 et 2024, par mois d''écriture'
+  rows:
+  - label: Jan
+    value: 125
+    compare: 126
+  - label: Fév
+    value: 141
+    compare: 140
+  - label: Mar
+    value: 166
+    compare: 168
+  - label: Avr
+    value: 238
+    compare: 178
+  - label: Mai
+    value: 186
+    compare: 188
+  - label: Juin
+    value: 253
+    compare: 178

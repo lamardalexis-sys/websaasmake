@@ -1,0 +1,17 @@
+# ── Pour le studio ──
+label: Barre du haut
+category: Structure
+description: 'Barre du haut : logo + nom du client (repris de tenant.yaml : logo, name),'
+
+# Barre du haut : logo + nom du client (repris de tenant.yaml : logo, name),
+# exercice, utilisateur. Sans logo, affiche les initiales du client.
+props:
+  subtitle: optional    # sous le nom, ex. "Production comptable"
+  year: optional        # exercice affiché, ex. "2025"
+  user: optional        # initiales de l'utilisateur, ex. "JP"
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  subtitle: Production comptable
+  year: '2025'
+  user: JP

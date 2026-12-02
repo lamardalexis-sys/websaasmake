@@ -1,0 +1,41 @@
+{%- set unit = (" " ~ props.unit) if props.unit else "" -%}
+{%- set ns = namespace(max=1) -%}
+{%- for r in props.rows -%}{%- set ns.max = [ns.max, r.value, r.compare or 0] | max -%}{%- endfor -%}
+{%- set has_compare = props.rows | selectattr("compare", "defined") | list | length > 0 -%}
+<section class="c-chart" data-component="bar_chart" data-block-id="{{ block.id }}">
+  <header class="c-chart__head">
+    <div>
+      <h3>{{ props.title }}</h3>
+      {% if props.subtitle %}<p>{{ props.subtitle }}</p>{% endif %}
+    </div>
+    <div class="c-chart__legend">
+      <span><i class="is-value"></i>{{ props.value_label }} : {{ "{:,}".format(props.rows | sum(attribute="value") | round | int).replace(",", " ") }}{{ unit }}</span>
+      {% if has_compare and props.compare_label %}
+      <span><i class="is-compare"></i>{{ props.compare_label }} : {{ "{:,}".format(props.rows | selectattr("compare", "defined") | sum(attribute="compare") | round | int).replace(",", " ") }}{{ unit }}</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="c-bars" style="--n: {{ props.rows | length }}">
+    <div class="c-bars__axis" aria-hidden="true">
+      <span>{{ "{:,}".format(ns.max | round | int).replace(",", " ") }}{{ unit }}</span>
+      <span>{{ "{:,}".format((ns.max / 2) | round | int).replace(",", " ") }}{{ unit }}</span>
+      <span>0</span>
+    </div>
+    <div class="c-bars__plot">
+      {% for r in props.rows %}
+      <div class="c-bars__group" tabindex="0"
+           title="{{ r.label }} — {{ props.value_label }} : {{ r.value }}{{ unit }}{% if r.compare is defined %} · {{ props.compare_label }} : {{ r.compare }}{{ unit }}{% endif %}">
+        <div class="c-bars__bars">
+          <span class="c-bars__bar is-value" style="height: {{ ([r.value, 0] | max) / ns.max * 100 }}%"></span>
+          {% if r.compare is defined %}
+          <span class="c-bars__bar is-compare" style="height: {{ ([r.compare, 0] | max) / ns.max * 100 }}%"></span>
+          {% endif %}
+        </div>
+        <small>{{ r.label }}</small>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% if props.source %}<p class="c-chart__source">{{ props.source }}</p>{% endif %}
+</section>

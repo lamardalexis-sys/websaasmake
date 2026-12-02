@@ -1,0 +1,23 @@
+# ── Pour le studio ──
+label: Encart
+category: Actions
+description: 'Encart mis en avant : titre, texte et boutons vers d''autres pages.'
+
+# Encart mis en avant : titre, texte et boutons vers d'autres pages.
+props:
+  title: required
+  text: optional
+  buttons: optional list
+
+fields:
+  label: required       # texte du bouton
+  page: optional page   # page du même client ; sans page, bouton grisé
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Dossiers aux comptes arrêtés
+  text: L'agent peut préparer leur note de synthèse. Ouvrez le dossier pour la lancer.
+  buttons:
+  - label: Menuiserie Arvel SAS
+    page: home
+  - label: Atelier Morel

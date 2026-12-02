@@ -1,0 +1,28 @@
+.c-back__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.c-back__link svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
+.c-back__link:hover, .c-back__link:hover svg { color: var(--brand); }
+
+/* « button » : encadré, bien visible (haut de la sidebar) */
+.c-back--button .c-back__link {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.c-back--button .c-back__link:hover { border-color: var(--brand); }
+
+/* « link » : discret (barre d'outils au-dessus d'un tableau) */
+.c-back--link .c-back__link { padding: 4px 2px; }
+
+/* bloqué pendant une action */
+.c-back.is-locked .c-back__link { opacity: .5; cursor: not-allowed; }
+.c-back__lock { margin: 6px 2px 0; font-size: .78rem; color: var(--accent); }

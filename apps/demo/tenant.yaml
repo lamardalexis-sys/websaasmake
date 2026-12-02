@@ -1,0 +1,46 @@
+# Un tenant = un client du SaaS.
+
+name: Cabinet Démo
+
+# Logo (facultatif) : un fichier png, jpg ou webp dans apps/demo/assets/.
+# Sans logo, la barre du haut affiche les initiales du client.
+# logo: logo.png
+
+# ── Style du client ───────────────────────────────────────────────
+# Surcharge le style de l'app (engine/theme.yaml).
+# Seuls les jetons écrits ici changent ; les autres gardent la valeur
+# de l'app. Jetons possibles :
+#   couleurs  brand on_brand accent success danger
+#             background surface text muted border     (#rrggbb)
+#   police    font     system · inter · source-sans · dm-sans · serif
+#   arrondis  radius   none · small · medium · large
+#   espaces   density  compact · normal · comfortable
+theme:
+  brand: "#0f5c45"
+  on_brand: "#ffffff"
+  font: source-sans
+
+# ── Sources de données : déclarées une fois ici, lues par les blocs avec `data:`.
+# Les fichiers sont dans apps/demo/data/.
+sources:
+  dossiers:
+    provider: json
+    file: dossiers.json    # une liste d'objets, un par dossier
+    # Forme d'un dossier : sert à valider ce qu'on ajoute depuis la page.
+    fields:
+      name: required
+      activity: optional
+      manager: optional
+      stage: optional
+      progress: optional number
+      pieces: optional number
+      status: optional
+      page: optional page
+
+  # Dossier Menuiserie Arvel : chiffres des graphiques et de la balance.
+  # Une ligne de graphique = { label, value, compare }.
+  arvel_ca_mois:     { provider: json, file: arvel_ca_mois.json }
+  arvel_charges:     { provider: json, file: arvel_charges.json }
+  arvel_resultat:    { provider: json, file: arvel_resultat.json }
+  arvel_tresorerie:  { provider: json, file: arvel_tresorerie.json }
+  arvel_balance:     { provider: json, file: arvel_balance.json }

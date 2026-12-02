@@ -1,0 +1,19 @@
+# ── Pour le studio ──
+label: Carte d'action
+category: Actions
+description: Les props que ce bloc accepte. Toute autre prop est refusée.
+
+# Les props que ce bloc accepte. Toute autre prop est refusée.
+props:
+  title: required
+  text: optional
+  button_label: required
+  action: required      # nom d'une fonction de actions.py
+  variant: optional     # primary (défaut) ou secondary
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Note de synthèse 2025
+  text: Les comptes sont arrêtés, l'agent peut préparer la note.
+  button_label: Préparer la note
+  action: prepare_note

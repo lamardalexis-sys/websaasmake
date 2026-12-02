@@ -1,0 +1,111 @@
+[
+  {
+    "name": "Menuiserie Arvel SAS",
+    "activity": "Menuiserie, fabrication et pose",
+    "manager": "Julie Perrot",
+    "stage": "Comptes arrêtés, liasse télétransmise",
+    "progress": 100,
+    "pieces": 4,
+    "status": "ready",
+    "page": "dossier-arvel"
+  },
+  {
+    "name": "Atelier Morel",
+    "activity": "Ébénisterie, agencement sur mesure",
+    "manager": "Hélène Marchetti",
+    "stage": "Comptes arrêtés, liasse télétransmise",
+    "progress": 100,
+    "pieces": 4,
+    "status": "ready"
+  },
+  {
+    "name": "Boulangerie Duval",
+    "activity": "Boulangerie-pâtisserie",
+    "manager": "Karim Benali",
+    "stage": "Révision en cours",
+    "progress": 25,
+    "pieces": 1,
+    "status": "waiting"
+  },
+  {
+    "name": "Deschamps Paysages",
+    "activity": "Paysagiste, entretien d'espaces verts",
+    "manager": "Julie Perrot",
+    "stage": "Comptes annuels en cours",
+    "progress": 50,
+    "pieces": 3,
+    "status": "waiting"
+  },
+  {
+    "name": "Fromagerie Roy",
+    "activity": "Fromagerie, commerce de détail",
+    "manager": "Sophie Garnier",
+    "stage": "Révision en cours",
+    "progress": 25,
+    "pieces": 1,
+    "status": "waiting"
+  },
+  {
+    "name": "Garage François",
+    "activity": "Réparation automobile",
+    "manager": "Karim Benali",
+    "stage": "Saisie en cours",
+    "progress": 5,
+    "pieces": 1,
+    "status": "waiting"
+  },
+  {
+    "name": "Guichard Informatique SAS",
+    "activity": "Services informatiques aux entreprises",
+    "manager": "Sophie Garnier",
+    "stage": "Comptes annuels en cours",
+    "progress": 50,
+    "pieces": 3,
+    "status": "waiting"
+  },
+  {
+    "name": "Hôtel Schneider",
+    "activity": "Hôtellerie, 24 chambres",
+    "manager": "Julie Perrot",
+    "stage": "Révision en cours",
+    "progress": 25,
+    "pieces": 1,
+    "status": "waiting"
+  },
+  {
+    "name": "Lucas Ski Location",
+    "activity": "Location de matériel de ski",
+    "manager": "Sophie Garnier",
+    "stage": "Saisie en cours",
+    "progress": 5,
+    "pieces": 1,
+    "status": "waiting"
+  },
+  {
+    "name": "Pharmacie Leblanc",
+    "activity": "Pharmacie d'officine",
+    "manager": "Karim Benali",
+    "stage": "Révision en cours",
+    "progress": 25,
+    "pieces": 1,
+    "status": "waiting"
+  },
+  {
+    "name": "Restaurant Chez Breton",
+    "activity": "Restauration traditionnelle",
+    "manager": "Julie Perrot",
+    "stage": "Saisie en cours",
+    "progress": 5,
+    "pieces": 1,
+    "status": "waiting"
+  },
+  {
+    "name": "SCI Olivier Patrimoine",
+    "activity": "Location de biens immobiliers",
+    "manager": "Hélène Marchetti",
+    "stage": "Comptes annuels en cours",
+    "progress": 50,
+    "pieces": 3,
+    "status": "waiting"
+  }
+]

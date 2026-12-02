@@ -1,0 +1,43 @@
+.c-chart {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.c-chart__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.c-chart__head h3 { margin: 0; font-size: 1rem; }
+.c-chart__head p { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
+.c-chart__legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+.c-chart__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.c-chart__legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.c-chart__legend i.is-value { background: var(--chart-value); }
+.c-chart__legend i.is-compare { background: var(--chart-compare); }
+.c-chart__source { margin: auto 0 0; padding-top: 10px; border-top: 1px dashed var(--border); font-size: .78rem; color: var(--muted); }
+.c-chart { --chart-value: var(--series-1); --chart-compare: var(--series-2); }
+
+.c-bars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; flex: 1; min-height: 240px; }
+.c-bars__axis { display: flex; flex-direction: column; justify-content: space-between; font-size: .7rem; color: var(--muted); text-align: right; padding-bottom: 22px; }
+.c-bars__plot {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 50%;
+  padding-top: 1px;
+}
+.c-bars__group { display: flex; flex-direction: column; align-items: stretch; min-width: 0; border-radius: 4px; outline: none; }
+.c-bars__group:hover, .c-bars__group:focus { background: var(--background); }
+.c-bars__bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+.c-bars__bar { width: min(14px, 40%); border-radius: 3px 3px 0 0; min-height: 1px; }
+.c-bars__bar.is-value { background: var(--chart-value); }
+.c-bars__bar.is-compare { background: var(--chart-compare); }
+.c-bars__group small { height: 22px; line-height: 22px; text-align: center; font-size: .7rem; color: var(--muted); white-space: nowrap; overflow: hidden; }
+
+@media (max-width: 560px) {
+  .c-bars { min-height: 200px; }
+  .c-bars__group small { font-size: .6rem; }
+}

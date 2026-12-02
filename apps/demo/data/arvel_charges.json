@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Salaires et charges sociales",
+    "value": 1079,
+    "compare": 965
+  },
+  {
+    "label": "Achats et variation de stocks",
+    "value": 758,
+    "compare": 637
+  },
+  {
+    "label": "Charges externes",
+    "value": 369,
+    "compare": 241
+  },
+  {
+    "label": "Dotations aux amortissements",
+    "value": 62,
+    "compare": 42
+  },
+  {
+    "label": "Impôt sur les bénéfices",
+    "value": 8,
+    "compare": 14
+  },
+  {
+    "label": "Impôts et taxes",
+    "value": 7,
+    "compare": 7
+  },
+  {
+    "label": "Charges financières",
+    "value": 6,
+    "compare": 2
+  },
+  {
+    "label": "Autres charges",
+    "value": 1,
+    "compare": 2
+  }
+]

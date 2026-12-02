@@ -1,0 +1,54 @@
+.c-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Les onglets passent à la ligne plutôt que d'être cachés quand le panneau est étroit. */
+.c-panel__tabs { display: flex; flex-wrap: wrap; column-gap: 2px; padding: 0 6px; border-bottom: 1px solid var(--border); }
+.c-panel__tab {
+  font: inherit;
+  font-size: .82rem;
+  padding: 12px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.c-panel__tab span { font-size: .75rem; color: var(--muted); }
+.c-panel__tab:hover { color: var(--text); }
+.c-panel__tab[aria-selected="true"] { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+
+.c-panel__intro { margin: 0; padding: 14px var(--pad) 0; font-size: .85rem; color: var(--muted); }
+.c-panel__pane { padding: 6px var(--pad) var(--pad); }
+
+.c-panel__item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.c-panel__item:last-child { border-bottom: 0; }
+.c-panel__row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.c-panel__row strong { font-size: .9rem; flex: 1; min-width: 60%; }
+.c-panel__value { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.c-panel__item p { margin: 6px 0 0; font-size: .86rem; line-height: 1.55; color: var(--text); }
+
+.c-panel__badge { font-size: .7rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.c-panel__badge--confirmed { background: var(--success-soft); color: var(--success); }
+.c-panel__badge--to_confirm { background: var(--accent-soft); color: var(--accent); }
+
+.c-panel__mono {
+  display: block;
+  margin: 8px 0 0;
+  padding: 7px 10px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .76rem;
+  line-height: 1.5;
+  background: var(--background);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.c-panel__footer { margin: 0; padding: 12px var(--pad); border-top: 1px solid var(--border); font-size: .8rem; color: var(--muted); }

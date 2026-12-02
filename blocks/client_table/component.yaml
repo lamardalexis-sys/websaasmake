@@ -1,0 +1,68 @@
+# ── Pour le studio ──
+label: Tableau de dossiers
+category: Listes
+description: Tableau du portefeuille clients, avec recherche.
+
+# Tableau du portefeuille clients, avec recherche.
+props:
+  title: optional
+  subtitle: optional
+  rows: required list
+
+# Champs autorisés dans chaque ligne de `rows`.
+fields:
+  name: required              # nom du client
+  activity: optional          # activité, affichée sous le nom
+  manager: optional           # chef de mission
+  stage: optional             # étape en cours, ex. "Révision en cours"
+  progress: optional number   # avancement de 0 à 100
+  pieces: optional number     # pièces reçues, de 0 à 4
+  status: optional            # waiting | ready | review | validated
+  page: optional page         # page du dossier : affiche le lien « Ouvrir ›»
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  rows:
+  - name: Menuiserie Arvel SAS
+    activity: Menuiserie, fabrication et pose
+    manager: Julie Perrot
+    stage: Comptes arrêtés, liasse télétransmise
+    progress: 100
+    pieces: 4
+    status: ready
+    page: home
+  - name: Atelier Morel
+    activity: Ébénisterie, agencement sur mesure
+    manager: Hélène Marchetti
+    stage: Comptes arrêtés, liasse télétransmise
+    progress: 100
+    pieces: 4
+    status: ready
+  - name: Boulangerie Duval
+    activity: Boulangerie-pâtisserie
+    manager: Karim Benali
+    stage: Révision en cours
+    progress: 25
+    pieces: 1
+    status: waiting
+  - name: Deschamps Paysages
+    activity: Paysagiste, entretien d'espaces verts
+    manager: Julie Perrot
+    stage: Comptes annuels en cours
+    progress: 50
+    pieces: 3
+    status: waiting
+  - name: Fromagerie Roy
+    activity: Fromagerie, commerce de détail
+    manager: Sophie Garnier
+    stage: Révision en cours
+    progress: 25
+    pieces: 1
+    status: waiting
+  - name: Garage François
+    activity: Réparation automobile
+    manager: Karim Benali
+    stage: Saisie en cours
+    progress: 5
+    pieces: 1
+    status: waiting

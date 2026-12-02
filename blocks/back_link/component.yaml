@@ -1,0 +1,28 @@
+# ── Pour le studio ──
+label: Retour
+category: Structure
+description: Lien de retour « ‹ Retour à … ».
+
+# Lien de retour « ‹ Retour à … ».
+#
+# Deux usages :
+#   - fixe        : page: home → ramène toujours à cette page
+#                   (ex. « Retour à la liste des clients » dans la sidebar)
+#   - contextuel  : contextual: "yes" → n'apparaît que si on est arrivé ici par
+#                   un lien qui demande un retour (?from=<page>&at=<bloc>), et
+#                   ramène exactement à ce bloc (ex. « Retour aux chiffres clés »
+#                   sur la balance, ouverte depuis un chiffre clé)
+#   Les deux ensemble : contextuel s'il y a un retour, sinon la page fixe.
+props:
+  label: required          # ex. "Retour à la liste des clients"
+  page: optional page      # cible fixe
+  contextual: optional     # "yes" : seulement si on vient d'un lien avec retour
+  lock_during: optional    # id d'un bloc : retour bloqué tant que son action tourne
+  lock_message: optional   # ex. "L'agent travaille sur ce dossier : attendez la fin"
+  variant: optional        # button (défaut, encadré) · link (discret, dans une barre d'outils)
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  label: Retour aux chiffres clés
+  contextual: 'yes'
+  variant: link

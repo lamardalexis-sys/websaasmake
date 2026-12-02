@@ -1,0 +1,80 @@
+/* Jetons de design.
+   Leurs valeurs viennent de theme.yaml (style app), surchargées par
+   tenant.yaml (style client) puis par le style: d'un bloc. Le serveur
+   les injecte dans <style>:root{…}</style> ; rien n'est en dur ici.
+
+   Couleurs  --brand --on-brand --accent --success --danger
+             --background --surface --text --muted --border
+   Forme     --radius --radius-sm   (radius)
+             --pad --gap            (density)
+             --font                 (font)
+
+   Teintes dérivées : calculées depuis les couleurs, elles suivent
+   automatiquement le style du client. */
+:root, .cell {
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, var(--surface));
+  --brand-line: color-mix(in srgb, var(--brand) 25%, var(--surface));
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --success-soft: color-mix(in srgb, var(--success) 14%, var(--surface));
+  --danger-soft: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ── Les 3 zones de la page (voir templates/page.html) ── */
+
+.zone-header { position: sticky; top: 0; z-index: 10; }
+
+.shell { min-height: calc(100vh - 57px); }
+.shell.has-sidebar {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  /* fond et bordure de la sidebar sur toute la hauteur, même si le contenu est plus long */
+  background: linear-gradient(to right, var(--surface) 279px, var(--border) 279px, var(--border) 280px, transparent 280px);
+}
+
+.zone-sidebar,
+.zone-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) + 4px); padding: 24px; align-content: start; }
+.zone-sidebar { background: var(--surface); position: sticky; top: 57px; border-right: 1px solid var(--border); min-height: calc(100vh - 57px); }
+.zone-main { max-width: 1320px; width: 100%; margin: 0 auto; }
+
+/* ── Sections : une rangée de blocs sur 1 à 4 colonnes ── */
+
+.section { display: grid; gap: var(--gap); grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.cols-1 { --cols: 1; }
+.cols-2 { --cols: 2; }
+.cols-3 { --cols: 3; }
+.cols-4 { --cols: 4; }
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: span 4; }
+.cell > * { height: 100%; }      /* les blocs d'une même rangée ont la même hauteur */
+.cell { scroll-margin-top: 80px; }
+.cell:empty, .section:not(:has(> .cell:not(:empty))) { display: none; }  /* bloc sans rien à afficher (ex. retour contextuel absent) */ /* retour sur un bloc (#bloc-…) : pas caché sous la barre du haut */
+.zone-header .section { gap: 0; }
+
+.muted { color: var(--muted); }
+
+/* Tablette : 4 colonnes → 2, la colonne de gauche passe au-dessus */
+@media (max-width: 860px) {
+  .shell.has-sidebar { grid-template-columns: 1fr; background: none; }
+  .zone-sidebar { position: static; min-height: 0; border-right: 0; border-bottom: 1px solid var(--border); }
+  .cols-3, .cols-4 { --cols: 2; }
+  .span-3, .span-4 { grid-column: span 2; }
+}
+
+/* Mobile : tout sur une colonne */
+@media (max-width: 560px) {
+  .zone-sidebar, .zone-main { padding: 16px; }
+  .section { --cols: 1 !important; }
+  .cell { grid-column: auto !important; }
+}

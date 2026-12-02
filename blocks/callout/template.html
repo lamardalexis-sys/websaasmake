@@ -1,0 +1,14 @@
+<div class="c-callout" data-component="callout" data-block-id="{{ block.id }}">
+  <div>
+    <strong>{{ props.title }}</strong>
+    {% if props.text %}<p>{{ props.text }}</p>{% endif %}
+  </div>
+  {% if props.buttons %}
+  <div class="c-callout__buttons">
+    {% for b in props.buttons %}
+    {% if b.page %}<a class="c-callout__button" href="/{{ site.tenant }}/{{ b.page }}">{{ b.label }}</a>
+    {% else %}<span class="c-callout__button is-disabled" title="Pas encore de page pour ce dossier">{{ b.label }}</span>{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,55 @@
+# ── Pour le studio ──
+label: Formulaire d'ajout
+category: Actions
+description: Formulaire d'ajout dans une source (ex. ajouter un client au portefeuille).
+
+# Formulaire d'ajout dans une source (ex. ajouter un client au portefeuille).
+# Les valeurs envoyées sont vérifiées par le serveur contre les `fields`
+# de la source dans tenant.yaml, puis la page se recharge.
+props:
+  title: required          # texte du bouton qui ouvre le formulaire, ex. "+ Ajouter un client"
+  source: required         # nom de la source (tenant.yaml → sources:)
+  action: required         # add_row
+  button_label: optional   # texte du bouton d'envoi (défaut : "Ajouter")
+  fields: required list    # les champs affichés, dans l'ordre
+
+fields:
+  field: required          # nom du champ dans la source, ex. name
+  label: required          # libellé affiché, ex. "Nom du client"
+  type: optional           # text (défaut) | number | select
+  choices: optional        # pour select : "valeur=Libellé, valeur=Libellé"
+  placeholder: optional
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: + Ajouter un client
+  source: dossiers
+  action: add_row
+  button_label: Ajouter au portefeuille
+  fields:
+  - field: name
+    label: Nom du client
+    placeholder: ex. Cave des Aravis
+  - field: activity
+    label: Activité
+    placeholder: ex. Caviste
+  - field: manager
+    label: Chef de mission
+    type: select
+    choices: Julie Perrot, Karim Benali, Sophie Garnier, Hélène Marchetti
+  - field: stage
+    label: Étape
+    type: select
+    choices: Saisie en cours, Révision en cours, Comptes annuels en cours, Comptes arrêtés
+  - field: progress
+    label: Avancement (0 à 100)
+    type: number
+    placeholder: '5'
+  - field: pieces
+    label: Pièces reçues (0 à 4)
+    type: number
+    placeholder: '1'
+  - field: status
+    label: Note de synthèse
+    type: select
+    choices: waiting=Après l'arrêté des comptes, ready=À préparer, review=À relire, validated=Validée

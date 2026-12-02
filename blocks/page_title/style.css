@@ -1,0 +1,5 @@
+.c-title h1 { margin: 0; font-size: 1.6rem; line-height: 1.25; }
+.c-title p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.c-title__back { font-size: .82rem; color: var(--brand); }
+.c-title__sep, .c-title__here { font-size: .82rem; color: var(--muted); }
+.c-title__here { display: inline-block; margin-bottom: 6px; }

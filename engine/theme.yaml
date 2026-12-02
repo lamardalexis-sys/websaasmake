@@ -1,0 +1,37 @@
+# ═══════════════════════════════════════════════════════════════════
+#  STYLE DE L'APP — valeurs par défaut pour tous les clients.
+#
+#  3 étages, même vocabulaire, chacun surcharge le précédent :
+#
+#    1. theme.yaml            ce fichier : le style de l'app
+#    2. tenant.yaml → theme:  le style du client (ses couleurs, sa police…)
+#    3. bloc → style:         un bloc précis, sur une page précise
+#
+#  Les blocs n'utilisent que ces jetons : changer une valeur ici
+#  change toute l'app d'un coup.
+# ═══════════════════════════════════════════════════════════════════
+
+# ── Couleurs (format #rrggbb) ─────────────────────────────────────
+brand: "#0f5c45"        # couleur principale : boutons, liens, barres
+on_brand: "#ffffff"     # texte posé sur la couleur principale
+accent: "#a16207"       # à faire / à préparer
+success: "#2f9e7a"      # prêt / à relire / reçu
+danger: "#b42318"       # erreur / manquant
+background: "#f6f7f6"   # fond de page
+surface: "#ffffff"      # fond des blocs
+text: "#1a1f1c"         # texte principal
+muted: "#5b6460"        # texte secondaire
+border: "#e2e5e3"       # bordures
+
+# Couleurs de série : identité des pièces (FEC N, FEC N-1, notes, comptes)
+# et des séries des graphiques (N, N-1). Palette lisible par les daltoniens ;
+# toujours accompagnées d'un libellé, jamais utilisées pour du texte.
+series1: "#257de0"      # bleu       — FEC N, année N
+series2: "#00b894"      # vert d'eau — FEC N-1, année N-1
+series3: "#6a4ce2"      # violet     — notes du collaborateur
+series4: "#f47230"      # orange     — comptes annuels
+
+# ── Forme ─────────────────────────────────────────────────────────
+font: system            # system · inter · source-sans · dm-sans · serif
+radius: medium          # none · small · medium · large      (arrondis)
+density: normal         # compact · normal · comfortable     (espacements)

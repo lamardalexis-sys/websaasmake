@@ -1,0 +1,128 @@
+# ═══════════════════════════════════════════════════════════════════
+#  PAGE : Portefeuille clients   (/demo/)
+#
+#  Structure, toujours sur 3 niveaux :
+#
+#    ZONE      header · sidebar · main       où sur l'écran
+#    SECTION   une rangée, 1 à 4 colonnes    comment c'est disposé
+#    BLOC      un composant + ses props      ce qui est affiché
+#
+#  Les données ne sont pas ici : elles viennent de la source « dossiers »
+#  (tenant.yaml → data/dossiers.json). Un bloc les lit avec `data:`.
+#  Modifier le JSON met à jour les tuiles, l'encart et le tableau.
+#
+#   ┌──────────────────────── header ────────────────────────┐
+#   ├──────────────────────── main ──────────────────────────┤
+#   │  titre                                                  │
+#   │  [tuile] [tuile] [tuile] [tuile]       ← 4 colonnes     │
+#   │  encart « dossiers prêts »                              │
+#   │  tableau                                                │
+#   └─────────────────────────────────────────────────────────┘
+# ═══════════════════════════════════════════════════════════════════
+
+title: Portefeuille clients
+
+
+# ─────────────────────────────────────────────────────────────────
+#  ZONE · HEADER
+# ─────────────────────────────────────────────────────────────────
+header:
+
+  - section: barre
+    blocks:
+      - id: topbar
+        component: topbar
+        props: { subtitle: Production comptable, year: "2025", user: JP }
+
+
+# ─────────────────────────────────────────────────────────────────
+#  ZONE · MAIN
+# ─────────────────────────────────────────────────────────────────
+main:
+
+  # ── Section 1 · Titre ─────────────────────────────────────────
+  - section: titre
+    blocks:
+      - id: titre
+        component: page_title
+        props:
+          title: Portefeuille clients
+          subtitle: Exercice 2025 · clôtures au 31 décembre 2025
+
+  # ── Section 2 · Compteurs (4 colonnes), calculés depuis la source ──
+  - section: compteurs
+    columns: 4
+    blocks:
+      - id: a-preparer
+        component: stat_tile
+        props: { label: Notes de synthèse à préparer, tone: ready }
+        data:
+          value: { from: dossiers, count: { status: ready } }
+
+      - id: a-relire
+        component: stat_tile
+        props: { label: Notes prêtes à relire, tone: review }
+        data:
+          value: { from: dossiers, count: { status: review } }
+
+      - id: validees
+        component: stat_tile
+        props: { label: Notes validées, tone: validated }
+        data:
+          value: { from: dossiers, count: { status: validated } }
+
+      - id: en-production
+        component: stat_tile
+        props: { label: Dossiers encore en production }
+        data:
+          value: { from: dossiers, count: { status: waiting } }
+
+  # ── Section 3 · Dossiers prêts : un bouton par dossier « ready » ──
+  - section: prets
+    blocks:
+      - id: dossiers-prets
+        component: callout
+        props:
+          title: Dossiers aux comptes arrêtés
+          text: L'agent peut préparer leur note de synthèse. Ouvrez le dossier pour la lancer.
+        data:
+          buttons:
+            from: dossiers
+            where: { status: ready }
+            pick: { label: name, page: page }   # champ du bouton : champ du JSON
+
+  # ── Section 4 · Ajouter un client (écrit dans la source) ─────────
+  - section: ajout
+    blocks:
+      - id: ajout-client
+        component: record_form
+        props:
+          title: + Ajouter un client
+          source: dossiers
+          action: add_row
+          button_label: Ajouter au portefeuille
+          fields:
+            - { field: name, label: Nom du client, placeholder: ex. Cave des Aravis }
+            - { field: activity, label: Activité, placeholder: ex. Caviste }
+            - field: manager
+              label: Chef de mission
+              type: select
+              choices: Julie Perrot, Karim Benali, Sophie Garnier, Hélène Marchetti
+            - field: stage
+              label: Étape
+              type: select
+              choices: Saisie en cours, Révision en cours, Comptes annuels en cours, Comptes arrêtés
+            - { field: progress, label: Avancement (0 à 100), type: number, placeholder: "5" }
+            - { field: pieces, label: Pièces reçues (0 à 4), type: number, placeholder: "1" }
+            - field: status
+              label: Note de synthèse
+              type: select
+              choices: waiting=Après l'arrêté des comptes, ready=À préparer, review=À relire, validated=Validée
+
+  # ── Section 5 · Tableau : toutes les lignes de la source ─────────
+  - section: dossiers
+    blocks:
+      - id: portefeuille
+        component: client_table
+        data:
+          rows: { from: dossiers }

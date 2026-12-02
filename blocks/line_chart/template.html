@@ -1,0 +1,54 @@
+{%- set unit = (" " ~ props.unit) if props.unit else "" -%}
+{%- set rows = props.rows -%}
+{%- set ns = namespace(lo=0, hi=0, v="", c="") -%}
+{%- for r in rows -%}
+  {%- set ns.lo = [ns.lo, r.value, r.compare if r.compare is defined else r.value] | min -%}
+  {%- set ns.hi = [ns.hi, r.value, r.compare if r.compare is defined else r.value] | max -%}
+{%- endfor -%}
+{%- set pad = ((ns.hi - ns.lo) or 1) * 0.08 -%}
+{%- set lo = ns.lo - pad -%}{%- set hi = ns.hi + pad -%}
+{%- set last = (rows | length - 1) or 1 -%}
+{%- macro y(v) -%}{{ ((hi - v) / (hi - lo) * 100) | round(2) }}{%- endmacro -%}
+{%- for r in rows -%}
+  {%- set x = (loop.index0 / last * 100) | round(2) -%}
+  {%- set ns.v = ns.v ~ x ~ "," ~ y(r.value) ~ " " -%}
+  {%- if r.compare is defined -%}{%- set ns.c = ns.c ~ x ~ "," ~ y(r.compare) ~ " " -%}{%- endif -%}
+{%- endfor -%}
+<section class="c-chart" data-component="line_chart" data-block-id="{{ block.id }}">
+  <header class="c-chart__head">
+    <div>
+      <h3>{{ props.title }}</h3>
+      {% if props.subtitle %}<p>{{ props.subtitle }}</p>{% endif %}
+    </div>
+    <div class="c-chart__legend">
+      <span><i class="is-value"></i>{{ props.value_label }} : {{ rows[-1].value }}{{ unit }}</span>
+      {% if ns.c and props.compare_label %}<span><i class="is-compare"></i>{{ props.compare_label }} : {{ rows[-1].compare }}{{ unit }}</span>{% endif %}
+    </div>
+  </header>
+
+  <div class="c-line">
+    <div class="c-line__axis" aria-hidden="true">
+      <span>{{ ns.hi | round | int }}{{ unit }}</span>
+      {% if ns.lo < 0 < ns.hi %}<span style="top: {{ y(0) }}%">0</span>{% endif %}
+      <span>{{ ns.lo | round | int }}{{ unit }}</span>
+    </div>
+    <div class="c-line__plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {% if ns.lo < 0 < ns.hi %}<line class="c-line__zero" x1="0" x2="100" y1="{{ y(0) }}" y2="{{ y(0) }}"/>{% endif %}
+        {% if ns.c %}<polyline class="c-line__path is-compare" points="{{ ns.c }}"/>{% endif %}
+        <polyline class="c-line__path is-value" points="{{ ns.v }}"/>
+      </svg>
+      {% for r in rows %}
+      {%- set x = (loop.index0 / last * 100) | round(2) -%}
+      {% if r.compare is defined %}
+      <span class="c-line__dot is-compare" style="left: {{ x }}%; top: {{ y(r.compare) }}%"
+            title="{{ r.label }} — {{ props.compare_label }} : {{ r.compare }}{{ unit }}"></span>
+      {% endif %}
+      <span class="c-line__dot is-value" style="left: {{ x }}%; top: {{ y(r.value) }}%" tabindex="0"
+            title="{{ r.label }} — {{ props.value_label }} : {{ r.value }}{{ unit }}"></span>
+      <small class="c-line__x" style="left: {{ x }}%">{{ r.label }}</small>
+      {% endfor %}
+    </div>
+  </div>
+  {% if props.source %}<p class="c-chart__source">{{ props.source }}</p>{% endif %}
+</section>

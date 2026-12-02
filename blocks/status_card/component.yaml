@@ -1,0 +1,19 @@
+# ── Pour le studio ──
+label: Carte d'état
+category: Actions
+description: 'Petite carte d''état (ex. l''agent : prêt, en cours, terminé).'
+
+# Petite carte d'état (ex. l'agent : prêt, en cours, terminé).
+props:
+  label: optional    # petite ligne au-dessus, ex. "Agent Note de synthèse"
+  title: required    # ex. "Prêt"
+  text: optional     # ex. "2 dossiers ont leurs comptes arrêtés"
+  state: optional    # waiting | ready | running | done  (défaut : waiting)
+  follow: optional   # id d'un bloc dont la carte suit l'action en direct, ex. agent
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  label: Agent Note de synthèse
+  title: Prêt
+  text: Dossier Menuiserie Arvel SAS prêt
+  state: ready

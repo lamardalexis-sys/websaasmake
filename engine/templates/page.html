@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · {{ name }}</title>
+  {% if font_url %}<link rel="stylesheet" href="{{ font_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ static_url('base.css') }}">
+  {% for c in used if c.css %}<link rel="stylesheet" href="{{ component_url(c.name, 'style.css') }}">{% endfor %}
+  {# Style app (theme.yaml) + style client (tenant.yaml), déjà fusionnés et vérifiés #}
+  <style>:root { {{ theme_css }} }</style>
+</head>
+<body>
+{#- Une section = une rangée de blocs sur N colonnes. -#}
+{%- macro sections(list) -%}
+  {% for s in list %}
+  <div class="section cols-{{ s.columns }}" data-section="{{ s.section }}">
+    {#- style: du bloc : ses jetons ne s'appliquent qu'à lui -#}
+    {% for b in s.blocks %}<div class="cell span-{{ b.span }}" id="bloc-{{ b.id }}"{% if b.style_css %} style="{{ b.style_css }}"{% endif %}>{{ b.html }}</div>{% endfor %}
+  </div>
+  {% endfor %}
+{%- endmacro %}
+
+  {# Zone 1 — barre du haut #}
+  {% if zones.header %}<header class="zone-header">{{ sections(zones.header) }}</header>{% endif %}
+
+  <div class="shell {{ 'has-sidebar' if zones.sidebar }}">
+    {# Zone 2 — colonne de gauche (absente si vide dans le YAML) #}
+    {% if zones.sidebar %}<aside class="zone-sidebar">{{ sections(zones.sidebar) }}</aside>{% endif %}
+
+    {# Zone 3 — contenu #}
+    <main class="zone-main" data-tenant="{{ tenant }}" data-page="{{ page }}">{{ sections(zones.main) }}</main>
+  </div>
+
+  <script src="{{ static_url('runtime.js') }}"></script>
+  {% for c in used if c.js %}<script src="{{ component_url(c.name, 'script.js') }}"></script>{% endfor %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+# ── Pour le studio ──
+label: Titre de page
+category: Structure
+description: Titre de page, avec fil d'Ariane et sous-titre optionnels.
+
+# Titre de page, avec fil d'Ariane et sous-titre optionnels.
+props:
+  title: required
+  subtitle: optional        # petite ligne sous le titre
+  back_label: optional      # texte du lien retour, ex. "Portefeuille clients"
+  back_page: optional page  # page vers laquelle il pointe, ex. home
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Menuiserie Arvel SAS
+  subtitle: SAS · Clôture 31/12/2025 · Menuiserie, fabrication et pose · 20 salariés
+  back_label: Portefeuille clients
+  back_page: home

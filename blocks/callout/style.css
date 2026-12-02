@@ -1,0 +1,26 @@
+.c-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: calc(var(--pad) - 4px) var(--pad);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius);
+}
+.c-callout strong { display: block; }
+.c-callout p { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
+
+.c-callout__buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.c-callout__button {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 600;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.c-callout__button:hover { opacity: .9; }
+.c-callout__button.is-disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }

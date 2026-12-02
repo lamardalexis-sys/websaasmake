@@ -1,0 +1,86 @@
+# ── Pour le studio ──
+label: Panneau à onglets
+category: Documents
+description: Panneau à onglets (ex. À vérifier · Écarts · Questions · Contrôles).
+
+# Panneau à onglets (ex. À vérifier · Écarts · Questions · Contrôles).
+# Les onglets sont créés à partir du champ `tab` des éléments, dans l'ordre
+# d'apparition ; le nombre d'éléments s'affiche à côté du nom.
+props:
+  items: required list
+  intro: optional          # petite phrase en haut du panneau
+  footer: optional         # petite phrase en bas du panneau
+
+fields:
+  tab: required            # nom de l'onglet, ex. "À vérifier"
+  title: optional          # ex. "Énergie (eau, électricité)"
+  text: optional
+  value: optional          # valeur à droite du titre, ex. "+356 k€"
+  badge: optional          # confirmed · to_confirm
+  format: optional         # text (défaut) · mono (journal, lignes techniques)
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  footer: Les noms des clients et fournisseurs sont remplacés par des codes avant d'être envoyés à l'IA.
+  items:
+  - tab: À vérifier
+    title: Achats de matières (variation de stock comprise)
+    badge: to_confirm
+    text: Les achats de bois et panneaux augmentent un peu plus vite que la production (+22,7 % contre
+      +20,0 %). Rien dans le dossier ne permet de trancher.
+  - tab: À vérifier
+    title: Énergie (eau, électricité)
+    badge: to_confirm
+    text: 'La facture de janvier passe de 3 897,44 € à 4 812,50 €, avant l''arrivée de la machine CNC
+      en mars : un changement de tarif est plus probable. À vérifier avec le dirigeant.'
+  - tab: À vérifier
+    title: Délai de paiement clients (jours, estimé)
+    badge: to_confirm
+    text: L'allongement vient en grande partie des factures Hôtel des Cimes émises en fin d'année. Il
+      reste à vérifier si d'autres clients paient aussi plus lentement.
+  - tab: Écarts
+    title: Chiffre d'affaires
+    value: +356 k€
+    badge: confirmed
+  - tab: Écarts
+    title: Production de l'exercice
+    value: +370 k€
+    badge: confirmed
+  - tab: Écarts
+    title: Achats de matières (variation de stock comprise)
+    value: +117 k€
+    badge: to_confirm
+  - tab: Écarts
+    title: Sous-traitance
+    value: +118 k€
+    badge: confirmed
+    text: 'Cinq factures de pose pour les menuiseries du chantier Hôtel des Cimes (la plus forte : 30
+      000 € HT en novembre). La sous-traitance courante reste au niveau de l''an dernier.'
+  - tab: Questions
+    text: La facture de fin de chantier Hôtel des Cimes (168 000 € TTC, émise le 18 décembre) a-t-elle
+      été réglée depuis ? Y a-t-il une retenue de garantie ?
+  - tab: Questions
+    text: 'Le compte bancaire était à découvert au 31 décembre (−49 k€) : ce découvert est-il couvert
+      par une autorisation de votre banque ?'
+  - tab: Questions
+    text: 'L''électricité a augmenté de 38,2 % : avez-vous changé de contrat ou de fournisseur début 2025
+      ?'
+  - tab: Contrôles
+    format: mono
+    text: '[2025] Encodage UTF-8, séparateur tabulation, variante Débit/Crédit'
+  - tab: Contrôles
+    format: mono
+    text: '[2025] 18 champs présents, 1 893 lignes lues'
+  - tab: Contrôles
+    format: mono
+    text: '[2025] Équilibre vérifié : 12 460 765,97 € au débit = 12 460 765,97 € au crédit'
+  - tab: Contrôles
+    format: mono
+    text: '[2024] 18 champs présents, 1 750 lignes lues'
+  - tab: Contrôles
+    format: mono
+    text: 'Contrôle croisé : résultat net FEC = comptes annuels = 39 622,75 €'
+  - tab: Contrôles
+    format: mono
+    text: 'Recoupement : 66 chiffres de la note retrouvés dans la comptabilité, 1 phrase du brouillon
+      retirée'

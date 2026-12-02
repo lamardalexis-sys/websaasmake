@@ -1,0 +1,13 @@
+.c-stat {
+  padding: calc(var(--pad) - 6px) calc(var(--pad) - 2px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+}
+.c-stat strong { display: block; font-size: 1.6rem; line-height: 1.2; }
+.c-stat span { font-size: .85rem; color: var(--muted); }
+
+.c-stat--ready     { border-left-color: var(--accent); }
+.c-stat--review    { border-left-color: var(--success); }
+.c-stat--validated { border-left-color: var(--brand); }

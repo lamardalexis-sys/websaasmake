@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Jan",
+    "value": -38,
+    "compare": -25
+  },
+  {
+    "label": "Fév",
+    "value": -56,
+    "compare": -27
+  },
+  {
+    "label": "Mar",
+    "value": -64,
+    "compare": -12
+  },
+  {
+    "label": "Avr",
+    "value": 2,
+    "compare": 13
+  },
+  {
+    "label": "Mai",
+    "value": -10,
+    "compare": 47
+  },
+  {
+    "label": "Juin",
+    "value": 67,
+    "compare": 65
+  },
+  {
+    "label": "Juil",
+    "value": -12,
+    "compare": 42
+  },
+  {
+    "label": "Aoû",
+    "value": -57,
+    "compare": 12
+  },
+  {
+    "label": "Sep",
+    "value": -37,
+    "compare": 41
+  },
+  {
+    "label": "Oct",
+    "value": -20,
+    "compare": 81
+  },
+  {
+    "label": "Nov",
+    "value": 6,
+    "compare": 113
+  },
+  {
+    "label": "Déc",
+    "value": 40,
+    "compare": 58
+  }
+]

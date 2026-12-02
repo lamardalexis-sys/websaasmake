@@ -1,0 +1,34 @@
+{%- set badges = {"confirmed": "confirmé", "to_confirm": "à confirmer"} -%}
+{%- macro badge(item) -%}
+  {%- if item.badge in badges %} <span class="c-doc__badge c-doc__badge--{{ item.badge }}">{{ badges[item.badge] }}</span>{% endif -%}
+{%- endmacro -%}
+<article class="c-doc" data-component="document_view" data-block-id="{{ block.id }}">
+  <header class="c-doc__head">
+    {% if props.org %}<small>{{ props.org }}</small>{% endif %}
+    <h2>{{ props.title }}</h2>
+    {% if props.subtitle %}<p>{{ props.subtitle }}</p>{% endif %}
+  </header>
+
+  {% if props.greeting %}<p class="c-doc__greeting">{{ props.greeting }}</p>{% endif %}
+
+  {% if props.summary %}
+  <div class="c-doc__summary">
+    {% if props.summary_title %}<h3>{{ props.summary_title }}</h3>{% endif %}
+    <ul>{% for item in props.summary %}<li>{{ item.text }}{{ badge(item) }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  {% for item in props.sections or [] %}
+  {% if item.heading %}<h3 class="c-doc__heading">{{ item.heading }}</h3>{% endif %}
+  <p class="c-doc__text {{ 'is-bullet' if item.kind == 'bullet' }}">{{ item.text }}{{ badge(item) }}</p>
+  {% endfor %}
+
+  {% if props.closing %}<p class="c-doc__closing">{{ props.closing }}</p>{% endif %}
+
+  {% if props.sections and props.sections | selectattr("badge", "defined") | list %}
+  <footer class="c-doc__legend">
+    <span class="c-doc__badge c-doc__badge--confirmed">confirmé</span> prouvé par une pièce
+    <span class="c-doc__badge c-doc__badge--to_confirm">à confirmer</span> à vérifier
+  </footer>
+  {% endif %}
+</article>

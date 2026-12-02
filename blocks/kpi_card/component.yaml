@@ -1,0 +1,30 @@
+# ── Pour le studio ──
+label: Chiffre clé
+category: Chiffres
+description: 'Chiffre clé : valeur, évolution colorée, icône, source et lien.'
+
+# Chiffre clé : valeur, évolution colorée, icône, source et lien.
+props:
+  label: required         # ex. "Chiffre d'affaires 2025"
+  value: required         # ex. "2 324 k€"
+  change: optional        # ex. "+356 k€ · +18,1 % par rapport à 2024"
+  tone: optional          # couleur de l'évolution : good · bad · neutral
+  icon: optional          # chart · scale · wallet · bank · users · doc
+  source: optional        # d'où vient le chiffre, ex. "Comptes 70 (ventes)"
+  link_label: optional    # ex. "Voir ces comptes dans la balance"
+  link_page: optional page
+  link_filter: optional   # filtre transmis à la page (?q=), ex. "6, 7" pour la balance
+# Le lien emporte aussi ?from=<page>&at=<ce bloc> : la page ouverte peut afficher
+# un retour contextuel (bloc back_link avec contextual: "yes") qui ramène ici.
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  label: Chiffre d'affaires 2025
+  value: 2 324 k€
+  change: +356 k€ · +18,1 % par rapport à 2024
+  tone: good
+  icon: chart
+  source: Comptes 70 (ventes de l'exercice)
+  link_label: Voir ces comptes dans la balance
+  link_page: home
+  link_filter: '70'

@@ -1,0 +1,39 @@
+<section class="c-ledger" data-component="ledger_table" data-block-id="{{ block.id }}">
+  {% if props.title or props.filter_placeholder %}
+  <header class="c-ledger__head">
+    {% if props.title %}<h3>{{ props.title }}</h3>{% endif %}
+    {% if props.filter_placeholder %}
+    <input class="c-ledger__filter" type="search" placeholder="{{ props.filter_placeholder }}" aria-label="Filtrer">
+    {% endif %}
+    <span class="c-ledger__count">{{ props.rows | length }} lignes</span>
+  </header>
+  {% endif %}
+  <div class="c-ledger__scroll">
+    <table class="c-ledger__grid">
+      <thead>
+        <tr>
+          <th>{{ props.code_label or "Code" }}</th>
+          <th>{{ props.label_label or "Libellé" }}</th>
+          <th class="is-num">{{ props.value_label }}</th>
+          {% if props.compare_label %}<th class="is-num">{{ props.compare_label }}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {%- set ns = namespace(group=None) -%}
+        {% for r in props.rows %}
+        {% if r.group and r.group != ns.group %}
+        {%- set ns.group = r.group -%}
+        <tr class="c-ledger__group" data-group="{{ r.group }}"><th colspan="{{ 4 if props.compare_label else 3 }}">{{ r.group }}</th></tr>
+        {% endif %}
+        <tr class="c-ledger__row" data-group="{{ ns.group or '' }}">
+          <td class="c-ledger__code">{{ r.code or "" }}</td>
+          <td>{{ r.label }}</td>
+          <td class="is-num">{{ r.value or "—" }}</td>
+          {% if props.compare_label %}<td class="is-num">{{ r.compare or "—" }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="c-ledger__empty" hidden>Aucune ligne ne correspond au filtre.</p>
+</section>

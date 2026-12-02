@@ -1,0 +1,41 @@
+.c-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(var(--pad) - 6px) calc(var(--pad) - 4px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.c-status small { display: block; font-size: .72rem; color: var(--muted); }
+.c-status strong { display: block; line-height: 1.3; }
+.c-status p { margin: 0; font-size: .8rem; color: var(--muted); }
+.c-status p:empty { display: none; }
+
+/* Anneau : point au centre (prêt), arc + % (en cours), arc plein + ✓ (fini) */
+.c-status__ring { flex: none; position: relative; width: 40px; height: 40px; }
+.c-status__ring svg { width: 40px; height: 40px; transform: rotate(-90deg); }
+.c-status__ring circle { fill: none; stroke-width: 3.5; }
+.c-status__ring .track { stroke: var(--border); }
+.c-status__ring .arc {
+  stroke: var(--brand); stroke-linecap: round;
+  stroke-dasharray: 100.53; stroke-dashoffset: calc(100.53 * (1 - var(--p, 0)));
+  transition: stroke-dashoffset .4s ease;
+}
+.c-status__center {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: .62rem; font-weight: 700; color: var(--brand);
+}
+.c-status--ready .c-status__center::before,
+.c-status--waiting .c-status__center::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); }
+.c-status--waiting .c-status__center::before { background: var(--border); }
+.c-status--running { border-color: var(--brand); }
+.c-status--done { border-color: var(--brand); background: var(--brand-soft); }
+.c-status--done .c-status__ring .arc { --p: 1; }
+.c-status--done .c-status__center::before { content: "✓"; font-size: .95rem; }
+.c-status--error { border-color: var(--danger); background: var(--danger-soft); }
+.c-status--error .c-status__ring .arc { stroke: var(--danger); --p: 1; }
+.c-status--error .c-status__center { color: var(--danger); }
+.c-status--error .c-status__center::before { content: "!"; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .c-status__ring .arc { transition: none; } }

@@ -1,0 +1,110 @@
+# ═══════════════════════════════════════════════════════════════════
+#  PAGE : Dossier Menuiserie Arvel · Note de synthèse   (/demo/arvel-note)
+#
+#  `base: dossier-arvel` : header et sidebar repris de la Vue d'ensemble.
+#  Cette page ne définit que sa zone main.
+# ═══════════════════════════════════════════════════════════════════
+
+title: Menuiserie Arvel SAS · Note de synthèse
+base: dossier-arvel
+
+main:
+
+  # ── Section 1 · Titre ─────────────────────────────────────────
+  - section: titre
+    blocks:
+      - id: titre
+        component: page_title
+        props:
+          title: Menuiserie Arvel SAS
+          subtitle: SAS · Clôture 31/12/2025 · Menuiserie, fabrication et pose · 20 salariés
+          back_label: Portefeuille clients
+          back_page: home
+
+  # ── Section 2 · Onglets (les 4 pages du dossier) ──────────────
+  - section: onglets
+    blocks:
+      - id: onglets
+        component: tab_nav
+        props:
+          items:
+            - { label: Vue d'ensemble, page: dossier-arvel }
+            - { label: Balance, page: arvel-balance }
+            - { label: Pièces, page: arvel-pieces }
+            - { label: Note de synthèse, page: arvel-note, dot: accent, follow: note-synthese }
+
+  # ── Section 3 · La note (2/3) et le panneau de revue (1/3) ────
+  - section: note
+    columns: 3
+    blocks:
+      - id: note
+        component: document_view
+        span: 2
+        props:
+          org: Cabinet Démo (fictif)
+          title: Note de synthèse — comptes de l'exercice 2025
+          subtitle: Menuiserie Arvel SAS (fictive) · exercice clos le 31/12/2025 comparé à 2024
+          greeting: Madame, Monsieur,
+          summary_title: L'essentiel en 5 lignes
+          summary:
+            - text: Votre chiffre d'affaires progresse de 18,1 % et atteint 2 324 k€, porté par le chantier Hôtel des Cimes.
+            - text: "Le résultat net baisse pourtant de 31,3 %, à 40 k€ contre 58 k€ : les charges ont augmenté plus vite que les ventes."
+            - text: Vous avez investi 180 k€ dans une machine CNC, financée en grande partie par un emprunt de 150 k€.
+            - text: La trésorerie passe de 160 k€ à −49 k€ au 31 décembre, surtout parce que la facture de fin de chantier n'était pas encore encaissée.
+            - text: "Fait marquant de l'année : deux embauches et un chantier hors norme, qui changent la taille de l'entreprise."
+          sections:
+            - heading: Activité
+              text: Le chiffre d'affaires passe de 1 968 k€ à 2 324 k€, soit 356 k€ de plus (+18,1 %). La hausse vient du chantier Hôtel des Cimes, facturé en cinq situations de travaux d'avril à décembre.
+              badge: confirmed
+            - heading: Points d'attention
+              text: "Électricité — La facture d'énergie augmente de 38,2 %, sans explication dans le dossier. La hausse apparaît dès janvier, avant l'arrivée de la machine : un changement de tarif est probable, mais pas vérifié."
+              badge: to_confirm
+            - text: "Marge du chantier de l'hôtel — Un chiffre d'affaires en hausse de 18,1 % pour un résultat net en baisse de 31,3 % : il serait utile de connaître la marge réelle de ce chantier, sous-traitance déduite."
+              badge: to_confirm
+            - heading: Pistes pour 2026
+              text: Souhaitez-vous suivre la marge chantier par chantier, pour savoir quels types de travaux rapportent le plus ?
+              kind: bullet
+            - text: Pour les prochains gros chantiers, un acompte plus important à la commande réduirait-il le besoin de trésorerie ?
+              kind: bullet
+            - text: Vos tarifs tiennent-ils compte de la hausse des matières, de l'énergie et de la masse salariale ?
+              kind: bullet
+          closing: Nous restons à votre disposition pour en parler lors de notre rendez-vous de présentation des comptes.
+
+      - id: revue
+        component: tabbed_panel
+        props:
+          footer: "Les noms des clients et fournisseurs sont remplacés par des codes avant d'être envoyés à l'IA."
+          items:
+            # ── À vérifier : causes que l'agent n'a pas pu prouver par une pièce
+            - tab: À vérifier
+              title: Achats de matières (variation de stock comprise)
+              badge: to_confirm
+              text: "Les achats de bois et panneaux augmentent un peu plus vite que la production (+22,7 % contre +20,0 %). Rien dans le dossier ne permet de trancher."
+            - tab: À vérifier
+              title: Énergie (eau, électricité)
+              badge: to_confirm
+              text: "La facture de janvier passe de 3 897,44 € à 4 812,50 €, avant l'arrivée de la machine CNC en mars : un changement de tarif est plus probable. À vérifier avec le dirigeant."
+            - tab: À vérifier
+              title: Délai de paiement clients (jours, estimé)
+              badge: to_confirm
+              text: "L'allongement vient en grande partie des factures Hôtel des Cimes émises en fin d'année. Il reste à vérifier si d'autres clients paient aussi plus lentement."
+            # ── Écarts
+            - { tab: Écarts, title: Chiffre d'affaires, value: +356 k€, badge: confirmed }
+            - { tab: Écarts, title: Production de l'exercice, value: +370 k€, badge: confirmed }
+            - { tab: Écarts, title: Achats de matières (variation de stock comprise), value: +117 k€, badge: to_confirm }
+            - tab: Écarts
+              title: Sous-traitance
+              value: +118 k€
+              badge: confirmed
+              text: "Cinq factures de pose pour les menuiseries du chantier Hôtel des Cimes (la plus forte : 30 000 € HT en novembre). La sous-traitance courante reste au niveau de l'an dernier."
+            # ── Questions pour le rendez-vous
+            - { tab: Questions, text: "La facture de fin de chantier Hôtel des Cimes (168 000 € TTC, émise le 18 décembre) a-t-elle été réglée depuis ? Y a-t-il une retenue de garantie ?" }
+            - { tab: Questions, text: "Le compte bancaire était à découvert au 31 décembre (−49 k€) : ce découvert est-il couvert par une autorisation de votre banque ?" }
+            - { tab: Questions, text: "L'électricité a augmenté de 38,2 % : avez-vous changé de contrat ou de fournisseur début 2025 ?" }
+            # ── Contrôles : journal technique
+            - { tab: Contrôles, format: mono, text: "[2025] Encodage UTF-8, séparateur tabulation, variante Débit/Crédit" }
+            - { tab: Contrôles, format: mono, text: "[2025] 18 champs présents, 1 893 lignes lues" }
+            - { tab: Contrôles, format: mono, text: "[2025] Équilibre vérifié : 12 460 765,97 € au débit = 12 460 765,97 € au crédit" }
+            - { tab: Contrôles, format: mono, text: "[2024] 18 champs présents, 1 750 lignes lues" }
+            - { tab: Contrôles, format: mono, text: "Contrôle croisé : résultat net FEC = comptes annuels = 39 622,75 €" }
+            - { tab: Contrôles, format: mono, text: "Recoupement : 66 chiffres de la note retrouvés dans la comptabilité, 1 phrase du brouillon retirée" }

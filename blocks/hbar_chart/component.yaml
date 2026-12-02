@@ -1,0 +1,51 @@
+# ── Pour le studio ──
+label: Barres horizontales
+category: Chiffres
+description: 'Barres horizontales : une ligne par poste, avec l''évolution en %.'
+
+# Barres horizontales : une ligne par poste, avec l'évolution en %.
+props:
+  title: required
+  subtitle: optional
+  unit: optional            # ajouté après chaque valeur, ex. "k€"
+  value_label: required     # nom de la série principale, ex. "2025"
+  compare_label: optional   # nom de la série de comparaison, ex. "2024"
+  source: optional          # ligne en bas : d'où viennent les chiffres
+  rows: required list
+  higher_is_better: optional   # "yes" (défaut) · "no" : une hausse est mauvaise (ex. des charges)
+
+# Une ligne = un point : même forme pour bar_chart, hbar_chart et line_chart.
+fields:
+  label: required           # ex. "Jan", "Salaires"
+  value: required number    # série principale
+  compare: optional number  # série de comparaison
+
+# L'évolution affichée est calculée : (value - compare) / compare.
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Charges par nature
+  unit: k€
+  value_label: '2025'
+  compare_label: '2024'
+  higher_is_better: 'no'
+  source: 'Source : comptes de charges (classe 6) des FEC, regroupés par nature'
+  rows:
+  - label: Salaires et charges sociales
+    value: 1079
+    compare: 965
+  - label: Achats et variation de stocks
+    value: 758
+    compare: 637
+  - label: Charges externes
+    value: 369
+    compare: 241
+  - label: Dotations aux amortissements
+    value: 62
+    compare: 42
+  - label: Impôt sur les bénéfices
+    value: 8
+    compare: 14
+  - label: Impôts et taxes
+    value: 7
+    compare: 7

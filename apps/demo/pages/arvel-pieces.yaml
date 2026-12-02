@@ -1,0 +1,60 @@
+# ═══════════════════════════════════════════════════════════════════
+#  PAGE : Dossier Menuiserie Arvel · Pièces   (/demo/arvel-pieces)
+#
+#  `base: dossier-arvel` : header et sidebar repris de la Vue d'ensemble.
+#  Cette page ne définit que sa zone main.
+# ═══════════════════════════════════════════════════════════════════
+
+title: Menuiserie Arvel SAS · Pièces
+base: dossier-arvel
+
+main:
+
+  # ── Section 1 · Titre ─────────────────────────────────────────
+  - section: titre
+    blocks:
+      - id: titre
+        component: page_title
+        props:
+          title: Menuiserie Arvel SAS
+          subtitle: SAS · Clôture 31/12/2025 · Menuiserie, fabrication et pose · 20 salariés
+          back_label: Portefeuille clients
+          back_page: home
+
+  # ── Section 2 · Onglets (les 4 pages du dossier) ──────────────
+  - section: onglets
+    blocks:
+      - id: onglets
+        component: tab_nav
+        props:
+          items:
+            - { label: Vue d'ensemble, page: dossier-arvel }
+            - { label: Balance, page: arvel-balance }
+            - { label: Pièces, page: arvel-pieces }
+            - { label: Note de synthèse, page: arvel-note, dot: accent, follow: note-synthese }
+
+  # ── Section 3 · Pièces (2/3) et historique (1/3) ──────────────
+  - section: pieces
+    columns: 3
+    blocks:
+      - id: pieces
+        component: file_list
+        span: 2
+        props:
+          title: Pièces utilisées par l'agent
+          note: "Les FEC sont au format de l'article A47 A-1 du livre des procédures fiscales (18 champs). L'agent les contrôle avant tout calcul."
+          items:
+            - { name: 999999999FEC20251231.txt, detail: "Exercice 2025, 1 893 lignes, 284 ko", kind: fec }
+            - { name: 999999999FEC20241231.txt, detail: "Exercice 2024, 1 750 lignes, 262 ko", kind: fec }
+            - { name: Notes de révision du collaborateur, detail: 5 faits marquants, kind: txt }
+            - { name: Comptes annuels 2025, detail: Pour recouper le résultat, kind: pdf }
+      - id: historique
+        component: timeline
+        props:
+          title: Historique de la mission
+          items:
+            - { label: Saisie et rapprochements terminés, date: 14 février 2026 }
+            - { label: Révision terminée par Julie Perrot, date: 20 mars 2026 }
+            - { label: Comptes annuels arrêtés, date: 27 mars 2026 }
+            - { label: Liasse fiscale télétransmise, date: 2 avril 2026 }
+            - { label: Note de synthèse, date: À préparer, state: todo }

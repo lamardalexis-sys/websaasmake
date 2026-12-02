@@ -1,0 +1,26 @@
+.c-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: calc(var(--pad) - 4px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.c-kpi__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.c-kpi__label { font-size: .85rem; color: var(--muted); }
+.c-kpi__icon {
+  display: grid; place-items: center; flex: none;
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  color: var(--brand);
+}
+.c-kpi__value { font-size: 1.7rem; line-height: 1.2; letter-spacing: -.01em; }
+.c-kpi__change { font-size: .82rem; color: var(--muted); }
+.c-kpi--good .c-kpi__change { color: var(--success); }
+.c-kpi--bad .c-kpi__change { color: var(--danger); }
+.c-kpi__foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border); display: grid; gap: 4px; }
+.c-kpi__foot p { margin: 0; font-size: .78rem; color: var(--muted); }
+.c-kpi__foot a { font-size: .8rem; font-weight: 600; color: var(--brand); }

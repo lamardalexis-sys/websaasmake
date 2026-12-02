@@ -1,0 +1,29 @@
+.c-ledger {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--pad);
+}
+.c-ledger__head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.c-ledger__head h3 { margin: 0; font-size: 1rem; margin-right: auto; }
+.c-ledger__filter {
+  font: inherit; font-size: .9rem;
+  padding: 8px 12px;
+  width: min(280px, 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+.c-ledger__filter:focus { outline: 2px solid var(--brand); outline-offset: -1px; }
+.c-ledger__count { font-size: .82rem; color: var(--muted); }
+
+.c-ledger__scroll { overflow-x: auto; }
+.c-ledger__grid { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.c-ledger__grid thead th { text-align: left; font-weight: 500; font-size: .78rem; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.c-ledger__grid td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+.c-ledger__grid .is-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c-ledger__code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .82rem; color: var(--muted); white-space: nowrap; }
+.c-ledger__group th { text-align: left; font-size: .78rem; font-weight: 600; color: var(--muted); background: var(--background); padding: 7px 10px; border-bottom: 1px solid var(--border); }
+.c-ledger__grid tr[hidden] { display: none; }
+.c-ledger__empty { margin: 0; padding: 20px 0 4px; text-align: center; color: var(--muted); }

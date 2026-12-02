@@ -1,0 +1,30 @@
+# ── Pour le studio ──
+label: Historique
+category: Listes
+description: 'Historique daté : les étapes faites, puis celles à venir.'
+
+# Historique daté : les étapes faites, puis celles à venir.
+props:
+  title: optional
+  items: required list
+
+fields:
+  label: required     # ex. "Révision terminée par Julie Perrot"
+  date: optional      # texte, ex. "20 mars 2026" ou "À préparer"
+  state: optional     # done (défaut) · current · todo
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Historique de la mission
+  items:
+  - label: Saisie et rapprochements terminés
+    date: 14 février 2026
+  - label: Révision terminée par Julie Perrot
+    date: 20 mars 2026
+  - label: Comptes annuels arrêtés
+    date: 27 mars 2026
+  - label: Liasse fiscale télétransmise
+    date: 2 avril 2026
+  - label: Note de synthèse
+    date: À préparer
+    state: todo

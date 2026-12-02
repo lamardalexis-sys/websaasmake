@@ -1,0 +1,26 @@
+# ── Pour le studio ──
+label: Fiche libellé / valeur
+category: Listes
+description: 'Fiche d''informations : une suite de lignes "libellé / valeur".'
+
+# Fiche d'informations : une suite de lignes "libellé / valeur".
+props:
+  title: optional
+  items: required list
+
+fields:
+  label: required    # ex. "Chef de mission"
+  value: required    # ex. "Julie Perrot"
+
+# Exemple de props : posé tel quel quand on ajoute le bloc depuis le studio.
+example:
+  title: Dossier ouvert
+  items:
+  - label: Chef de mission
+    value: Julie Perrot
+  - label: Clôture
+    value: 31/12/2025
+  - label: Avancement
+    value: Comptes arrêtés, liasse télétransmise
+  - label: Pièces pour la note
+    value: 4/4

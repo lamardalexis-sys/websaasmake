@@ -1,0 +1,37 @@
+{%- set badges = {"confirmed": "confirmé", "to_confirm": "à confirmer"} -%}
+{%- set tabs = props["items"] | map(attribute="tab") | unique | list -%}
+<section class="c-panel" data-component="tabbed_panel" data-block-id="{{ block.id }}">
+  <div class="c-panel__tabs" role="tablist">
+    {% for tab in tabs %}
+    <button type="button" role="tab" class="c-panel__tab" data-tab="{{ loop.index0 }}"
+            aria-selected="{{ 'true' if loop.first else 'false' }}">
+      {{ tab }} <span>({{ props["items"] | selectattr("tab", "equalto", tab) | list | length }})</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  {% if props.intro %}<p class="c-panel__intro">{{ props.intro }}</p>{% endif %}
+
+  {% for tab in tabs %}
+  <div class="c-panel__pane" role="tabpanel" data-pane="{{ loop.index0 }}" {{ "hidden" if not loop.first }}>
+    {% for item in props["items"] if item.tab == tab %}
+    {% if item.format == "mono" %}
+    <code class="c-panel__mono">{{ item.text or item.title }}</code>
+    {% else %}
+    <div class="c-panel__item">
+      {% if item.title or item.value or item.badge in badges %}
+      <div class="c-panel__row">
+        {% if item.title %}<strong>{{ item.title }}</strong>{% endif %}
+        {% if item.value %}<span class="c-panel__value">{{ item.value }}</span>{% endif %}
+        {% if item.badge in badges %}<span class="c-panel__badge c-panel__badge--{{ item.badge }}">{{ badges[item.badge] }}</span>{% endif %}
+      </div>
+      {% endif %}
+      {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  {% if props.footer %}<p class="c-panel__footer">{{ props.footer }}</p>{% endif %}
+</section>

@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════════════
+#  PAGE : Dossier Menuiserie Arvel · Balance   (/demo/arvel-balance)
+#
+#  `base: dossier-arvel` : header et sidebar repris de la Vue d'ensemble.
+#  Cette page ne définit que sa zone main.
+# ═══════════════════════════════════════════════════════════════════
+
+title: Menuiserie Arvel SAS · Balance
+base: dossier-arvel
+
+main:
+
+  # ── Section 1 · Titre ─────────────────────────────────────────
+  - section: titre
+    blocks:
+      - id: titre
+        component: page_title
+        props:
+          title: Menuiserie Arvel SAS
+          subtitle: SAS · Clôture 31/12/2025 · Menuiserie, fabrication et pose · 20 salariés
+          back_label: Portefeuille clients
+          back_page: home
+
+  # ── Section 2 · Onglets (les 4 pages du dossier) ──────────────
+  - section: onglets
+    blocks:
+      - id: onglets
+        component: tab_nav
+        props:
+          items:
+            - { label: Vue d'ensemble, page: dossier-arvel }
+            - { label: Balance, page: arvel-balance }
+            - { label: Pièces, page: arvel-pieces }
+            - { label: Note de synthèse, page: arvel-note, dot: accent, follow: note-synthese }
+
+  # ── Section 3 · Retour contextuel ─────────────────────────────
+  # N'apparaît que si on arrive d'un chiffre clé (« Voir ces comptes dans la
+  # balance ») ; ramène à ce chiffre clé sur la Vue d'ensemble.
+  - section: retour
+    blocks:
+      - id: retour-chiffres
+        component: back_link
+        props:
+          label: Retour aux chiffres clés
+          contextual: "yes"
+          variant: link
+
+  # ── Section 4 · Balance, groupée par classe de comptes ────────
+  - section: balance
+    blocks:
+      - id: balance
+        component: ledger_table
+        props:
+          filter_placeholder: "Filtrer : numéro ou libellé de compte (ex. 6, 7)"
+          code_label: Compte
+          value_label: Solde 2025
+          compare_label: Solde 2024
+        data:
+          rows: { from: arvel_balance }
