@@ -106,3 +106,8 @@ def test_studio_is_not_registered_online(monkeypatch):
     online = Flask("online")
     studio.register_studio(online)
     assert "studio" not in online.blueprints
+
+
+def test_local_root_opens_the_studio(client):
+    res = client.get("/")
+    assert res.status_code == 302 and res.headers["Location"].endswith("/studio/")

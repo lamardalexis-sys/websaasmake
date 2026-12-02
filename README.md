@@ -11,7 +11,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-<http://127.0.0.1:5000> redirige vers `/demo/`, le studio est sur <http://127.0.0.1:5000/studio/>.
+En local, <http://127.0.0.1:5000> ouvre le studio ; l'appli de démo est sur `/demo/`. En ligne, la racine mène à `/demo/`.
 Tests : `pip install pytest && pytest`
 
 ## Les dossiers

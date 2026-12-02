@@ -81,7 +81,8 @@ def test_no_404_for_missing_component_files(client):
     assert "/blocks/topbar/script.js" not in html            # topbar n'a pas de JS
 
 
-def test_root_redirects_to_demo(client):
+def test_root_redirects_to_demo(client, monkeypatch):
+    monkeypatch.delitem(app.config, "HOME_URL", raising=False)  # comme en ligne, sans studio
     r = client.get("/")
     assert r.status_code == 302 and r.headers["Location"].endswith("/demo/")
 

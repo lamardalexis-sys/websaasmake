@@ -43,6 +43,8 @@ def register_studio(app) -> None:
         return  # en ligne : pas de studio
     app.json.sort_keys = False  # garder l'ordre des contrats (component.yaml) dans l'API
     app.register_blueprint(bp)
+    # En local, la racine ouvre le studio (en ligne, elle reste sur l'appli de démo).
+    app.config["HOME_URL"] = "/studio/"
 
 
 @bp.before_request

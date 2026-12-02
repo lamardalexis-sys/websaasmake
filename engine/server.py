@@ -257,7 +257,8 @@ def config_error(err):
 
 @app.get("/")
 def home():
-    return redirect(f"/{os.environ.get('DEFAULT_TENANT', 'demo')}/")
+    # HOME_URL : posé par le studio en local ; sinon l'appli par défaut.
+    return redirect(app.config.get("HOME_URL") or f"/{os.environ.get('DEFAULT_TENANT', 'demo')}/")
 
 
 @app.get("/<tenant>/")
